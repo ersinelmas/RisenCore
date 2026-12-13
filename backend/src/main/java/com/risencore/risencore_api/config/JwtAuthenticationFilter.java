@@ -1,5 +1,8 @@
 package com.risencore.risencore_api.config;
 
+import com.risencore.risencore_api.domain.AccountType;
+import com.risencore.risencore_api.domain.User;
+import com.risencore.risencore_api.repository.UserRepository;
 import com.risencore.risencore_api.service.JwtService;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
@@ -7,14 +10,18 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -27,6 +34,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
     private final UserDetailsService userDetailsService;
+    private final UserRepository userRepository;
+
+    @Value("${app.sandbox.inactivity-days:14}")
+    private int sandboxInactivityDays = 14;
 
     @Override
     protected void doFilterInternal(
@@ -72,10 +83,24 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                     // 6. Update the SecurityContextHolder with the new authentication token.
                     SecurityContextHolder.getContext().setAuthentication(authToken);
+
+                    // 7. Refresh 14-day sliding inactivity window for active sandbox accounts
+                    // (throttled to at most once per hour to avoid extra writes on every request).
+                    if (userDetails instanceof User user
+                            && user.getAccountType() == AccountType.SANDBOX) {
+                        LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
+                        if (user.getLastActiveAt() == null
+                                || user.getLastActiveAt().isBefore(now.minusHours(1))) {
+                            user.setLastActiveAt(now);
+                            user.setExpiresAt(now.plusDays(sandboxInactivityDays));
+                            userRepository.save(user);
+                        }
+                    }
                 }
             }
-        } catch (JwtException | IllegalArgumentException ex) {
-            // Malformed, expired, or tampered token: leave the request unauthenticated so
+        } catch (JwtException | IllegalArgumentException | UsernameNotFoundException ex) {
+            // Malformed, expired, tampered token or deleted user: leave the request unauthenticated
+            // so
             // Spring Security's entry point returns a clean 401 instead of an unhandled 500.
             log.debug("Rejected invalid JWT: {}", ex.getMessage());
             SecurityContextHolder.clearContext();

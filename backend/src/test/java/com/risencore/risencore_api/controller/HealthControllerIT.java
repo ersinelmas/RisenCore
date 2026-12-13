@@ -32,16 +32,16 @@ class HealthControllerIT extends BaseIntegrationTest {
     }
 
     @Test
-    @DisplayName("POST /api/v1/health should create a metric for authenticated user")
+    @DisplayName("POST /api/v1/health should create a wellness metric for authenticated user")
     void createMetric_authenticated_returnsCreatedMetric() throws Exception {
         HealthMetricDTO metricDTO =
                 new HealthMetricDTO(
                         null,
-                        HealthMetricType.BLOOD_PRESSURE,
-                        120.0,
-                        "mmHg",
+                        HealthMetricType.EXERCISE,
+                        35.0,
+                        "min",
                         LocalDate.now(),
-                        "Morning reading");
+                        "Morning walk");
 
         mockMvc.perform(
                         post("/api/v1/health")
@@ -49,39 +49,37 @@ class HealthControllerIT extends BaseIntegrationTest {
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(objectMapper.writeValueAsString(metricDTO)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.type", is("BLOOD_PRESSURE")))
-                .andExpect(jsonPath("$.unit", is("mmHg")));
+                .andExpect(jsonPath("$.type", is("EXERCISE")))
+                .andExpect(jsonPath("$.unit", is("min")));
     }
 
     @Test
     @DisplayName(
             "GET /api/v1/health/type/{type} should return only metrics of that type for the user")
     void getMetricsByType_returnsFilteredMetrics() throws Exception {
-        // Metric for current user
         HealthMetric metric = new HealthMetric();
-        metric.setType(HealthMetricType.WEIGHT);
-        metric.setValue(75.0);
-        metric.setUnit("kg");
+        metric.setType(HealthMetricType.WATER);
+        metric.setValue(2.2);
+        metric.setUnit("L");
         metric.setDate(LocalDate.now());
         metric.setUser(owner);
         healthMetricRepository.save(metric);
 
-        // Metric for another user (should not be returned)
         User other = createTestUser("health_other", "password", Role.USER);
         HealthMetric otherMetric = new HealthMetric();
-        otherMetric.setType(HealthMetricType.WEIGHT);
-        otherMetric.setValue(80.0);
-        otherMetric.setUnit("kg");
+        otherMetric.setType(HealthMetricType.WATER);
+        otherMetric.setValue(3.0);
+        otherMetric.setUnit("L");
         otherMetric.setDate(LocalDate.now());
         otherMetric.setUser(other);
         healthMetricRepository.save(otherMetric);
 
         mockMvc.perform(
-                        get("/api/v1/health/type/{type}", HealthMetricType.WEIGHT)
+                        get("/api/v1/health/type/{type}", HealthMetricType.WATER)
                                 .header("Authorization", "Bearer " + userToken))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
-                .andExpect(jsonPath("$[0].value", is(75.0)));
+                .andExpect(jsonPath("$[0].value", is(2.2)));
     }
 
     @Test
@@ -89,9 +87,9 @@ class HealthControllerIT extends BaseIntegrationTest {
     void deleteMetric_ownedByAnotherUser_returnsNotFound() throws Exception {
         User other = createTestUser("health_owner", "password", Role.USER);
         HealthMetric otherMetric = new HealthMetric();
-        otherMetric.setType(HealthMetricType.WEIGHT);
-        otherMetric.setValue(80.0);
-        otherMetric.setUnit("kg");
+        otherMetric.setType(HealthMetricType.SLEEP);
+        otherMetric.setValue(7.5);
+        otherMetric.setUnit("hrs");
         otherMetric.setDate(LocalDate.now());
         otherMetric.setUser(other);
         otherMetric = healthMetricRepository.save(otherMetric);
@@ -106,9 +104,9 @@ class HealthControllerIT extends BaseIntegrationTest {
     @DisplayName("DELETE /api/v1/health/{id} should delete the caller's own metric")
     void deleteMetric_ownedByCurrentUser_returnsNoContent() throws Exception {
         HealthMetric metric = new HealthMetric();
-        metric.setType(HealthMetricType.WEIGHT);
-        metric.setValue(75.0);
-        metric.setUnit("kg");
+        metric.setType(HealthMetricType.STEPS);
+        metric.setValue(8500.0);
+        metric.setUnit("steps");
         metric.setDate(LocalDate.now());
         metric.setUser(owner);
         metric = healthMetricRepository.save(metric);
@@ -120,13 +118,13 @@ class HealthControllerIT extends BaseIntegrationTest {
     }
 
     @Test
-    @DisplayName("Unauthenticated health metric requests should be rejected")
+    @DisplayName("Unauthenticated wellness metric requests should be rejected")
     void unauthorizedRequests_return401() throws Exception {
         mockMvc.perform(post("/api/v1/health").content("{}")).andExpect(status().isUnauthorized());
 
         mockMvc.perform(delete("/api/v1/health/{id}", 1L)).andExpect(status().isUnauthorized());
 
-        mockMvc.perform(get("/api/v1/health/type/{type}", HealthMetricType.BLOOD_PRESSURE))
+        mockMvc.perform(get("/api/v1/health/type/{type}", HealthMetricType.WATER))
                 .andExpect(status().isUnauthorized());
     }
 }

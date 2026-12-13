@@ -1,121 +1,58 @@
 # RisenCore 🚀
 
-**RisenCore: Your Open-Source Digital Life Assistant**
+**RisenCore: Zero-Dependency, Privacy-First Digital Life & Productivity Hub**
 
-RisenCore is a full-stack web application designed to be a central hub for managing personal life data. From daily tasks and financial transactions to health tracking and AI-powered weekly reviews, RisenCore aims to provide a secure, intuitive, and powerful platform to help you organize your digital life.
-
-This project is being developed to showcase modern, professional, and enterprise-level software development practices using a Java (Spring Boot) backend and a React frontend, fully containerized with Docker.
+RisenCore is a full-stack web application built with **Java 17 (Spring Boot 3)**, **PostgreSQL 15**, and **React (Vite)**. It is designed for friction-free, low-risk public portfolio hosting with **zero external third-party API dependencies**, **zero PII registration**, **isolated one-click demo sessions**, **in-memory rate limiting**, and **per-user resource quotas**.
 
 ---
 
-### ✨ Features
+### ✨ Key Features
 
-- **Secure Authentication:** JWT-based user registration and login system.
-- **Role-Based Access Control (RBAC):** Distinct `USER` and `ADMIN` roles with protected endpoints and UI elements.
-- **Task Management:** A full CRUD module for users to manage their personal tasks.
-- **Financial Tracking:** A module for tracking personal income and expenses.
-- **Health Tracking:** Monitor vital health metrics like weight, sleep, and exercise.
-- **AI Weekly Review:** Get personalized, AI-generated insights and summaries of your week (powered by Google Gemini).
-- **Admin Panel:** A dedicated view for administrators to manage users.
-- **Responsive UI:** A clean and modern user interface that works seamlessly on desktop and mobile devices.
-- **API Documentation:** Interactive API documentation powered by Swagger/OpenAPI.
-- **Database Migrations:** Version-controlled database schema management with Flyway.
-
----
-
-### 📸 Screenshots
-
-Here's a sneak peek of RisenCore in action:
-
-**Login Page:**
-![Login Page View](screenshots/login.png)
-
-**Dashboard:**
-![Dashboard View](screenshots/dashboard.png)
-
-**Admin Panel:**
-![Admin Panel View](screenshots/admin_panel.png)
+- **Zero-PII Hybrid Access:**
+  - **1-Click Isolated Demo (`POST /api/auth/demo`):** Provisions an isolated temporary demo account pre-loaded with 14 days of synthetic tasks, habits, budget entries, and wellness logs (`24h` TTL).
+  - **Alias-Only Sandbox Accounts (`POST /api/auth/register`):** No name or email collected — only an alias and password. Automatically cleaned up after `14 days` of inactivity.
+- **Self-Service Data Portability & Deletion:** Users can export all their data as JSON (`GET /api/v1/users/me/export`) or permanently delete their account immediately (`DELETE /api/v1/users/me`).
+- **Local Weekly Insights Engine:** Computes a `0–100` weekly score, task completion rates, habit streaks, week-over-week budget deltas, wellness averages, and localized rule-based highlights completely on-server without external AI calls.
+- **Task, Habit, Budget & Wellness Tracking:** Non-medical wellness tracking (`WATER`, `SLEEP`, `EXERCISE`, `STEPS`), habit completion streaks, expense category charts, and task CRUD.
+- **Abuse & DoS Hardening:** Pure-Java IP rate limiting (`RateLimitingFilter`), per-user record quotas, global demo/sandbox account caps, scheduled cleanup (`@Scheduled`), and non-root Docker images.
+- **Database Migrations & Localization:** Flyway-managed PostgreSQL schema and bilingual (`EN` / `TR`) React UI.
 
 ---
 
 ### 🛠️ Tech Stack
 
 **Backend:**
-- **Java 17** & **Spring Boot 3**
-- **Spring Security** (JWT Authentication)
-- **Spring Data JPA** & **Hibernate**
-- **PostgreSQL** (Database)
-- **Flyway** (Database Migrations)
-- **MapStruct** (Object Mapping)
-- **Springdoc OpenAPI** (API Documentation)
-- **Google Gemini API** (AI Integration)
-- **Maven** (Build Tool)
+- **Java 17** & **Spring Boot 3** (Web, Security, Validation, Data JPA, Scheduling)
+- **PostgreSQL 15** & **Flyway**
+- **JJWT** (Stateless JWT Auth) & **MapStruct**
+- **Springdoc OpenAPI** (disabled in `prod` by default via `SWAGGER_ENABLED=false`)
 
 **Frontend:**
-- **React**
-- **Vite** (Build Tool)
-- **Axios** (HTTP Client)
-- **React Router** (Routing)
-- **React Hot Toast** (Notifications)
-- **CSS Modules** (Styling)
+- **React 19** & **Vite 7**
+- **Axios**, **React Router**, **ECharts**, **i18next**, **React Hot Toast**
 
-**DevOps:**
-- **Docker** & **Docker Compose**
+**Deployment (Zero-Cost Stack):**
+- **Frontend:** Cloudflare Pages (`frontend/dist`, `_redirects`, `_headers`)
+- **Backend + DB:** OCI Always Free VM + `docker-compose.oci.yml` (Caddy auto-HTTPS + memory-tuned Spring Boot & PostgreSQL 15)
 
 ---
 
 ### 🚀 Getting Started
 
-The easiest way to run RisenCore is using Docker Compose.
+**1. Configure Environment:**
+Copy `.env.example` to `.env` and fill in secure values (`DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `CORS_ALLOWED_ORIGINS`, `API_DOMAIN`).
 
-**Prerequisites:**
-- Docker & Docker Compose installed on your machine.
-- Git.
-
-**1. Clone the repository:**
-```sh
-git clone https://github.com/ersinelmas/RisenCore.git
-cd RisenCore
-```
-
-**2. Configure Environment:**
-- Copy `.env.example` to `.env` and fill in secure values. The backend now reads JWT secrets, database credentials, and the Gemini API key exclusively from environment variables.
-- Required variables for the backend:
-  ```env
-  DB_NAME=risencore_db
-  DB_USER=risencore_user
-  DB_PASSWORD=replace_with_secure_password
-  SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-db:5432/risencore_db
-
-  JWT_SECRET=replace_with_secure_jwt_secret
-
-  GEMINI_API_KEY=replace_with_gemini_api_key
-  GEMINI_MODEL_NAME=gemini-2.5-flash
-
-  # Choose the active Spring profile for the backend
-  SPRING_PROFILES_ACTIVE=dev  # or prod
-  ```
-- Frontend-only development also needs an API base URL. Create `frontend/.env` with:
-  ```env
-  VITE_API_BASE_URL=http://localhost:8080
-  ```
-  See `frontend/README.md` for detailed npm, environment, and Docker instructions that align with the Compose setup below.
-
-**3. Run with Docker Compose:**
+**2. Local Development with Docker Compose:**
 ```sh
 docker-compose up --build
 ```
-- The backend profile comes from `SPRING_PROFILES_ACTIVE` (in your `.env`); `docker-compose.yml` defaults to `dev` and `docker-compose.prod.yml` defaults to `prod` if you don't override it.
+- **Frontend:** [http://localhost:5173](http://localhost:5173)
+- **Backend API:** `http://localhost:8080`
+- **Health Check:** [http://localhost:8080/api/health](http://localhost:8080/api/health)
 
-**That's it!** 🎉
-
-- **Frontend:** Open [http://localhost:5173](http://localhost:5173) in your browser.
-- **Backend API:** Running on `http://localhost:8080`.
-- **API Documentation:** [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html).
-
-To stop the application:
+**3. OCI Production Deployment:**
 ```sh
-docker-compose down
+docker compose -f docker-compose.oci.yml up -d --build
 ```
 
 ---

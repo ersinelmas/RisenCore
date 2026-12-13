@@ -57,4 +57,22 @@ public class AuthController {
             @Valid @RequestBody LoginRequestDTO loginRequest) {
         return ResponseEntity.ok(authService.loginUser(loginRequest));
     }
+
+    @Operation(
+            summary = "Create Isolated Demo Session",
+            description =
+                    "Provisions a temporary, isolated demo account pre-populated with 14 days of"
+                            + " sample data and returns a JWT token.",
+            responses = {
+                @io.swagger.v3.oas.annotations.responses.ApiResponse(
+                        responseCode = "200",
+                        description = "Isolated demo session created"),
+                @io.swagger.v3.oas.annotations.responses.ApiResponse(
+                        responseCode = "429",
+                        description = "Demo rate limit or capacity reached")
+            })
+    @PostMapping("/demo")
+    public ResponseEntity<JwtAuthenticationResponseDTO> createDemoSession() {
+        return ResponseEntity.ok(authService.createDemoSession());
+    }
 }

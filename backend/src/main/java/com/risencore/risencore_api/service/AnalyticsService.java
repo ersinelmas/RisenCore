@@ -1,10 +1,11 @@
 package com.risencore.risencore_api.service;
 
+import com.risencore.risencore_api.dto.WeeklyInsightsDTO;
+
 public interface AnalyticsService {
     /**
-     * Generates a weekly review summary for the current user using an AI service.
-     *
-     * @return A string containing the AI-generated weekly review.
+     * Generates deterministic weekly productivity, habit, budget, and wellness insights for the
+     * current user over the rolling 7-day window.
      */
-    String generateWeeklyReview();
+    WeeklyInsightsDTO generateWeeklyReview();
 }

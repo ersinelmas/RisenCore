@@ -30,14 +30,22 @@ FROM eclipse-temurin:17-jre-jammy
 # Set the working directory
 WORKDIR /app
 
+# Create a non-root system user and log directory
+RUN addgroup --system --gid 1001 appgroup \
+    && adduser --system --uid 1001 --ingroup appgroup appuser \
+    && mkdir -p /app/logs \
+    && chown -R appuser:appgroup /app
+
 # Set an argument for the JAR file path
 ARG JAR_FILE=target/*.jar
 
 # Copy the JAR file from the builder stage
-COPY --from=builder /app/${JAR_FILE} application.jar
+COPY --from=builder --chown=appuser:appgroup /app/${JAR_FILE} application.jar
 
 # Expose the port the app runs on
 EXPOSE 8080
+
+USER appuser
 
 # Define the command to run the application
 ENTRYPOINT ["java", "-jar", "application.jar"]

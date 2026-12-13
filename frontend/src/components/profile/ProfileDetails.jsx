@@ -6,20 +6,35 @@ import { useTranslation } from "react-i18next";
 
 function ProfileDetails() {
     const { user } = useAuth();
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+
+    const formattedExpiry = user?.expiresAt
+        ? new Date(user.expiresAt.endsWith("Z") ? user.expiresAt : `${user.expiresAt}Z`).toLocaleString(
+            i18n.language,
+            {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+            }
+        )
+        : t("profile.neverExpires");
 
     return (
         <Card>
             <h2 className={styles.title}>{t("profile.accountInfo")}</h2>
             <div className={styles.infoGrid}>
-                <div className={styles.infoLabel}>{t("profile.fullName")}</div>
-                <div className={styles.infoValue}>{user?.firstName} {user?.lastName}</div>
-
                 <div className={styles.infoLabel}>{t("profile.username")}</div>
                 <div className={styles.infoValue}>{user?.username}</div>
 
-                <div className={styles.infoLabel}>{t("profile.email")}</div>
-                <div className={styles.infoValue}>{user?.email}</div>
+                <div className={styles.infoLabel}>{t("profile.accountType")}</div>
+                <div className={styles.infoValue}>
+                    {t(`profile.accountTypes.${user?.accountType || "SANDBOX"}`)}
+                </div>
+
+                <div className={styles.infoLabel}>{t("profile.expiresAt")}</div>
+                <div className={styles.infoValue}>{formattedExpiry}</div>
 
                 <div className={styles.infoLabel}>{t("profile.roles")}</div>
                 <div className={styles.infoValue}>

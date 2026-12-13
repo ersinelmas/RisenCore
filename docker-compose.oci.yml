@@ -1,0 +1,88 @@
+services:
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: risencore-postgres-oci
+    restart: unless-stopped
+    command:
+      - postgres
+      - -c
+      - shared_buffers=128MB
+      - -c
+      - effective_cache_size=256MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=32MB
+      - -c
+      - max_connections=30
+    volumes:
+      - postgres-data-oci:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  risencore-backend:
+    build:
+      context: ./backend
+    container_name: risencore-backend-oci
+    restart: unless-stopped
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    env_file:
+      - ./.env
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-db:5432/${DB_NAME}
+      - SPRING_PROFILES_ACTIVE=prod
+      - DB_POOL_MAX_SIZE=${DB_POOL_MAX_SIZE:-5}
+      - DB_POOL_MIN_IDLE=${DB_POOL_MIN_IDLE:-2}
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS}
+      - JAVA_TOOL_OPTIONS=-XX:+UseSerialGC -Xms128m -Xmx320m -XX:MaxMetaspaceSize=128m -XX:+ExitOnOutOfMemoryError
+    volumes:
+      - risencore-logs:/app/logs
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: risencore-caddy-oci
+    restart: unless-stopped
+    depends_on:
+      - risencore-backend
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - API_DOMAIN=${API_DOMAIN}
+    volumes:
+      - ./deploy/oci/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    mem_limit: 96m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  postgres-data-oci:
+  risencore-logs:
+  caddy-data:
+  caddy-config:

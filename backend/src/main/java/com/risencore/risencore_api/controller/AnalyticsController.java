@@ -1,5 +1,6 @@
 package com.risencore.risencore_api.controller;
 
+import com.risencore.risencore_api.dto.WeeklyInsightsDTO;
 import com.risencore.risencore_api.service.AnalyticsService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -14,28 +15,26 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/v1/analytics")
 @RequiredArgsConstructor
-@Tag(name = "Analytics", description = "Endpoints for data analysis and insights")
-@SecurityRequirement(name = "bearerAuth") // This endpoint requires authentication
+@Tag(
+        name = "Analytics",
+        description = "Endpoints for local weekly productivity and wellness insights")
+@SecurityRequirement(name = "bearerAuth")
 public class AnalyticsController {
 
     private final AnalyticsService analyticsService;
 
     @Operation(
-            summary = "Generate Weekly Review",
+            summary = "Generate Weekly Insights",
             description =
-                    "Analyzes the current user's data from the last 7 days and generates a personalized weekly review using an AI service.",
+                    "Computes deterministic weekly metrics, scores, and rule-based highlights"
+                            + " locally without external AI dependencies.",
             responses = {
                 @ApiResponse(
                         responseCode = "200",
-                        description = "Successfully generated and returned the review text."),
-                @ApiResponse(
-                        responseCode = "500",
-                        description =
-                                "Internal server error, e.g., failed to contact the AI service.")
+                        description = "Successfully computed weekly insights.")
             })
     @GetMapping("/weekly-review")
-    public ResponseEntity<String> getWeeklyReview() {
-        String review = analyticsService.generateWeeklyReview();
-        return ResponseEntity.ok(review);
+    public ResponseEntity<WeeklyInsightsDTO> getWeeklyReview() {
+        return ResponseEntity.ok(analyticsService.generateWeeklyReview());
     }
 }

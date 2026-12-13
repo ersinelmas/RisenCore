@@ -15,17 +15,17 @@ import styles from "./HealthPage.module.css";
 import HealthStats from "../features/health/HealthStats";
 import { useTranslation } from "react-i18next";
 
-const METRIC_TYPES = ["WEIGHT", "WATER", "SLEEP", "EXERCISE"];
+const METRIC_TYPES = ["WATER", "SLEEP", "EXERCISE", "STEPS"];
 
-// Default unit per metric type — units are universal symbols (kg, L, hrs, min),
+// Default unit per metric type — units are universal symbols (L, hrs, min, steps),
 // so they don't need translation, but the type itself must be resolved via t()
 // (see METRIC_TYPES / health.types.* below). Keeping unit tied to type prevents
-// nonsensical combinations like "Water — 50kg".
+// nonsensical combinations like "Water — 50steps".
 const DEFAULT_UNIT_BY_TYPE = {
-  WEIGHT: "kg",
   WATER: "L",
   SLEEP: "hrs",
   EXERCISE: "min",
+  STEPS: "steps",
 };
 
 const todayIsoDate = () => new Date().toISOString().split("T")[0];
@@ -48,9 +48,9 @@ function HealthPage() {
     closeModal: closeAddModal,
   } = useModal();
   const [form, setForm] = useState({
-    type: "WEIGHT",
+    type: "WATER",
     value: "",
-    unit: DEFAULT_UNIT_BY_TYPE.WEIGHT,
+    unit: DEFAULT_UNIT_BY_TYPE.WATER,
     date: todayIsoDate(),
     notes: "",
   });

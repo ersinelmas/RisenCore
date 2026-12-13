@@ -15,7 +15,7 @@ import { FiAlertTriangle, FiClipboard } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 
 function AdminPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user: currentUser } = useAuth();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -153,8 +153,8 @@ function AdminPage() {
                     <tr>
                       <th>{t("admin.id")}</th>
                       <th>{t("admin.username")}</th>
-                      <th>{t("admin.fullName")}</th>
-                      <th>{t("admin.email")}</th>
+                      <th>{t("admin.accountType")}</th>
+                      <th>{t("admin.expiresAt")}</th>
                       <th>{t("admin.roles")}</th>
                       <th>{t("admin.actions")}</th>
                     </tr>
@@ -164,10 +164,16 @@ function AdminPage() {
                       <tr key={user.id}>
                         <td>{user.id}</td>
                         <td>{user.username}</td>
+                        <td>{user.accountType || "SANDBOX"}</td>
                         <td>
-                          {user.firstName} {user.lastName}
+                          {user.expiresAt
+                            ? new Date(
+                                user.expiresAt.endsWith("Z")
+                                  ? user.expiresAt
+                                  : `${user.expiresAt}Z`
+                              ).toLocaleDateString(i18n.language)
+                            : "-"}
                         </td>
-                        <td>{user.email}</td>
                         <td>
                           {user.roles.map((role) => (
                             <span

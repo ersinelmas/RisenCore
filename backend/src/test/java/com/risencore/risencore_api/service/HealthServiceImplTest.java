@@ -11,6 +11,7 @@ import com.risencore.risencore_api.domain.HealthMetric;
 import com.risencore.risencore_api.domain.HealthMetricType;
 import com.risencore.risencore_api.domain.User;
 import com.risencore.risencore_api.dto.HealthMetricDTO;
+import com.risencore.risencore_api.exception.QuotaExceededException;
 import com.risencore.risencore_api.exception.ResourceNotFoundException;
 import com.risencore.risencore_api.mapper.HealthMapper;
 import com.risencore.risencore_api.repository.HealthMetricRepository;
@@ -28,6 +29,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.test.util.ReflectionTestUtils;
 
 @ExtendWith(MockitoExtension.class)
 class HealthServiceImplTest {
@@ -52,6 +54,8 @@ class HealthServiceImplTest {
         user.setId(1L);
         user.setUsername("healthUser");
 
+        ReflectionTestUtils.setField(healthService, "maxWellnessPerUser", 200L);
+
         when(authentication.isAuthenticated()).thenReturn(true);
         when(authentication.getPrincipal()).thenReturn(user.getUsername());
         when(authentication.getName()).thenReturn(user.getUsername());
@@ -65,27 +69,23 @@ class HealthServiceImplTest {
     void createMetric_savesWithCurrentUser() {
         HealthMetricDTO request =
                 new HealthMetricDTO(
-                        null, HealthMetricType.WEIGHT, 70.0, "kg", LocalDate.now(), "Post-workout");
+                        null, HealthMetricType.WATER, 2.5, "L", LocalDate.now(), "Hydrated");
 
         HealthMetric mapped = new HealthMetric();
         HealthMetric saved = new HealthMetric();
         saved.setId(10L);
-        saved.setType(HealthMetricType.WEIGHT);
-        saved.setValue(70.0);
-        saved.setUnit("kg");
+        saved.setType(HealthMetricType.WATER);
+        saved.setValue(2.5);
+        saved.setUnit("L");
         saved.setDate(request.getDate());
         saved.setNotes(request.getNotes());
         saved.setUser(user);
 
         HealthMetricDTO savedDto =
                 new HealthMetricDTO(
-                        10L,
-                        HealthMetricType.WEIGHT,
-                        70.0,
-                        "kg",
-                        request.getDate(),
-                        "Post-workout");
+                        10L, HealthMetricType.WATER, 2.5, "L", request.getDate(), "Hydrated");
 
+        when(healthMetricRepository.countByUserId(user.getId())).thenReturn(0L);
         when(healthMapper.healthMetricDTOToHealthMetric(request)).thenReturn(mapped);
         when(healthMetricRepository.save(any(HealthMetric.class))).thenReturn(saved);
         when(healthMapper.healthMetricToHealthMetricDTO(saved)).thenReturn(savedDto);
@@ -93,8 +93,22 @@ class HealthServiceImplTest {
         HealthMetricDTO result = healthService.createMetric(request);
 
         assertThat(result.getId()).isEqualTo(10L);
-        assertThat(result.getUnit()).isEqualTo("kg");
+        assertThat(result.getUnit()).isEqualTo("L");
         verify(healthMetricRepository).save(any(HealthMetric.class));
+    }
+
+    @Test
+    @DisplayName("createMetric should throw QuotaExceededException when user limit is reached")
+    void createMetric_quotaExceeded_throws() {
+        ReflectionTestUtils.setField(healthService, "maxWellnessPerUser", 2L);
+        when(healthMetricRepository.countByUserId(user.getId())).thenReturn(2L);
+
+        HealthMetricDTO request =
+                new HealthMetricDTO(
+                        null, HealthMetricType.STEPS, 8000.0, "steps", LocalDate.now(), null);
+
+        assertThrows(QuotaExceededException.class, () -> healthService.createMetric(request));
+        verify(healthMetricRepository, never()).save(any());
     }
 
     @Test
@@ -102,25 +116,24 @@ class HealthServiceImplTest {
     void getMetricsByType_returnsMappedDtos() {
         HealthMetric metric = new HealthMetric();
         metric.setId(5L);
-        metric.setType(HealthMetricType.BLOOD_PRESSURE);
-        metric.setValue(120.0);
-        metric.setUnit("mmHg");
+        metric.setType(HealthMetricType.EXERCISE);
+        metric.setValue(45.0);
+        metric.setUnit("min");
         metric.setDate(LocalDate.now());
         metric.setUser(user);
 
         HealthMetricDTO dto =
                 new HealthMetricDTO(
-                        5L, HealthMetricType.BLOOD_PRESSURE, 120.0, "mmHg", metric.getDate(), null);
+                        5L, HealthMetricType.EXERCISE, 45.0, "min", metric.getDate(), null);
 
-        when(healthMetricRepository.findByUserIdAndType(
-                        user.getId(), HealthMetricType.BLOOD_PRESSURE))
+        when(healthMetricRepository.findByUserIdAndType(user.getId(), HealthMetricType.EXERCISE))
                 .thenReturn(Collections.singletonList(metric));
         when(healthMapper.healthMetricToHealthMetricDTO(metric)).thenReturn(dto);
 
-        var results = healthService.getMetricsByType(HealthMetricType.BLOOD_PRESSURE);
+        var results = healthService.getMetricsByType(HealthMetricType.EXERCISE);
 
         assertThat(results).hasSize(1);
-        assertThat(results.get(0).getType()).isEqualTo(HealthMetricType.BLOOD_PRESSURE);
+        assertThat(results.get(0).getType()).isEqualTo(HealthMetricType.EXERCISE);
     }
 
     @Test
@@ -130,7 +143,7 @@ class HealthServiceImplTest {
 
         HealthMetricDTO request =
                 new HealthMetricDTO(
-                        null, HealthMetricType.WEIGHT, 70.0, "kg", LocalDate.now(), "notes");
+                        null, HealthMetricType.WATER, 2.0, "L", LocalDate.now(), "notes");
 
         assertThrows(IllegalStateException.class, () -> healthService.createMetric(request));
     }

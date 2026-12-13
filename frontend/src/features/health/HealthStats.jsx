@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import Card from "../../components/Card";
 import styles from "./HealthStats.module.css";
 
-const METRIC_TYPES = ["WEIGHT", "WATER", "SLEEP", "EXERCISE"];
+const METRIC_TYPES = ["WATER", "SLEEP", "EXERCISE", "STEPS"];
 
 function latestByType(metrics, type) {
   return metrics

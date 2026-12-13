@@ -14,4 +14,6 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     List<Task> findByUserIdOrderByCreatedAtDesc(Long userId);
 
     List<Task> findByUserAndCreatedAtAfter(User user, LocalDateTime date);
+
+    long countByUserId(Long userId);
 }

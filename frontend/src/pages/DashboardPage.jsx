@@ -102,7 +102,7 @@ function DashboardPage() {
 
   return (
     <ErrorBoundary>
-      <PageLayout title={`${getGreeting()}, ${user?.firstName || "User"}!`}>
+      <PageLayout title={`${getGreeting()}, ${user?.username || "User"}!`}>
         <div className={styles.gridContainer}>
           <Card className={styles.highlightCard}>
             <h2 className={styles.cardTitle}>{t("dashboard.weeklyAIReady")}</h2>

@@ -5,6 +5,7 @@ import com.risencore.risencore_api.domain.HabitCompletion;
 import com.risencore.risencore_api.domain.User;
 import com.risencore.risencore_api.dto.CreateHabitDTO;
 import com.risencore.risencore_api.dto.HabitResponseDTO;
+import com.risencore.risencore_api.exception.QuotaExceededException;
 import com.risencore.risencore_api.exception.ResourceNotFoundException;
 import com.risencore.risencore_api.mapper.HabitMapper;
 import com.risencore.risencore_api.repository.HabitCompletionRepository;
@@ -14,6 +15,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,6 +29,9 @@ public class HabitServiceImpl implements HabitService {
     private final UserRepository userRepository;
     private final HabitMapper habitMapper;
 
+    @Value("${app.quota.max-habits:25}")
+    private long maxHabitsPerUser = 25L;
+
     @Override
     @Transactional(readOnly = true)
     public List<HabitResponseDTO> getHabitsForCurrentUser() {
@@ -39,6 +44,10 @@ public class HabitServiceImpl implements HabitService {
     @Transactional
     public HabitResponseDTO createHabitForCurrentUser(CreateHabitDTO createDto) {
         User currentUser = getCurrentUser();
+        if (habitRepository.countByUserId(currentUser.getId()) >= maxHabitsPerUser) {
+            throw new QuotaExceededException(
+                    "Habit limit reached (" + maxHabitsPerUser + " items per account).");
+        }
         Habit habit = habitMapper.toEntity(createDto);
         habit.setUser(currentUser);
         return habitMapper.toDto(habitRepository.save(habit));

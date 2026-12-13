@@ -7,13 +7,24 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.risencore.risencore_api.domain.AccountType;
 import com.risencore.risencore_api.domain.Role;
 import com.risencore.risencore_api.domain.User;
 import com.risencore.risencore_api.dto.ChangePasswordRequestDTO;
 import com.risencore.risencore_api.dto.UserDTO;
+import com.risencore.risencore_api.dto.UserDataExportDTO;
 import com.risencore.risencore_api.exception.ResourceNotFoundException;
+import com.risencore.risencore_api.mapper.HabitMapper;
+import com.risencore.risencore_api.mapper.HealthMapper;
+import com.risencore.risencore_api.mapper.TaskMapper;
+import com.risencore.risencore_api.mapper.TransactionMapper;
 import com.risencore.risencore_api.mapper.UserMapper;
+import com.risencore.risencore_api.repository.HabitRepository;
+import com.risencore.risencore_api.repository.HealthMetricRepository;
+import com.risencore.risencore_api.repository.TaskRepository;
+import com.risencore.risencore_api.repository.TransactionRepository;
 import com.risencore.risencore_api.repository.UserRepository;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -35,13 +46,17 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 class UserServiceImplTest {
 
     @Mock private UserRepository userRepository;
-
     @Mock private UserMapper userMapper;
-
     @Mock private PasswordEncoder passwordEncoder;
-
+    @Mock private TaskRepository taskRepository;
+    @Mock private HabitRepository habitRepository;
+    @Mock private TransactionRepository transactionRepository;
+    @Mock private HealthMetricRepository healthMetricRepository;
+    @Mock private TaskMapper taskMapper;
+    @Mock private HabitMapper habitMapper;
+    @Mock private TransactionMapper transactionMapper;
+    @Mock private HealthMapper healthMapper;
     @Mock private SecurityContext securityContext;
-
     @Mock private Authentication authentication;
 
     @InjectMocks private UserServiceImpl userService;
@@ -54,9 +69,9 @@ class UserServiceImplTest {
         currentUser.setId(1L);
         currentUser.setUsername("jane");
         currentUser.setPassword("encoded");
+        currentUser.setAccountType(AccountType.SANDBOX);
         currentUser.setRoles(Set.of(Role.USER));
 
-        // lenient: not every test in this class resolves the current user (e.g. getAllUsers)
         Mockito.lenient().when(authentication.getName()).thenReturn(currentUser.getUsername());
         Mockito.lenient().when(securityContext.getAuthentication()).thenReturn(authentication);
         SecurityContextHolder.setContext(securityContext);
@@ -85,11 +100,11 @@ class UserServiceImplTest {
     void changePassword_validatesInput() {
         ChangePasswordRequestDTO request = new ChangePasswordRequestDTO();
         request.setCurrentPassword("old");
-        request.setNewPassword("newPass");
-        request.setConfirmationPassword("newPass");
+        request.setNewPassword("newPass123");
+        request.setConfirmationPassword("newPass123");
 
         when(passwordEncoder.matches("old", currentUser.getPassword())).thenReturn(true);
-        when(passwordEncoder.encode("newPass")).thenReturn("encodedNew");
+        when(passwordEncoder.encode("newPass123")).thenReturn("encodedNew");
 
         userService.changePassword(request);
 
@@ -98,12 +113,25 @@ class UserServiceImplTest {
     }
 
     @Test
+    @DisplayName("changePassword should reject DEMO accounts")
+    void changePassword_rejectsDemoAccount() {
+        currentUser.setAccountType(AccountType.DEMO);
+        ChangePasswordRequestDTO request = new ChangePasswordRequestDTO();
+        request.setCurrentPassword("old");
+        request.setNewPassword("newPass123");
+        request.setConfirmationPassword("newPass123");
+
+        assertThrows(IllegalArgumentException.class, () -> userService.changePassword(request));
+        verify(userRepository, never()).save(any(User.class));
+    }
+
+    @Test
     @DisplayName("changePassword should throw when current password mismatch")
     void changePassword_wrongCurrentPassword() {
         ChangePasswordRequestDTO request = new ChangePasswordRequestDTO();
         request.setCurrentPassword("wrong");
-        request.setNewPassword("newPass");
-        request.setConfirmationPassword("newPass");
+        request.setNewPassword("newPass123");
+        request.setConfirmationPassword("newPass123");
 
         when(passwordEncoder.matches("wrong", currentUser.getPassword())).thenReturn(false);
 
@@ -116,13 +144,43 @@ class UserServiceImplTest {
     void changePassword_confirmationMismatch() {
         ChangePasswordRequestDTO request = new ChangePasswordRequestDTO();
         request.setCurrentPassword("old");
-        request.setNewPassword("newPass");
-        request.setConfirmationPassword("different");
+        request.setNewPassword("newPass123");
+        request.setConfirmationPassword("different123");
 
         when(passwordEncoder.matches("old", currentUser.getPassword())).thenReturn(true);
 
         assertThrows(IllegalArgumentException.class, () -> userService.changePassword(request));
         verify(userRepository, never()).save(any(User.class));
+    }
+
+    @Test
+    @DisplayName("exportCurrentUserData should assemble user data DTO")
+    void exportCurrentUserData_returnsData() {
+        when(taskRepository.findByUserIdOrderByCreatedAtDesc(1L))
+                .thenReturn(Collections.emptyList());
+        when(habitRepository.findByUser(currentUser)).thenReturn(Collections.emptyList());
+        when(habitMapper.toDtoList(Collections.emptyList())).thenReturn(Collections.emptyList());
+        when(transactionRepository.findByUserIdOrderByTransactionDateDesc(1L))
+                .thenReturn(Collections.emptyList());
+        when(transactionMapper.toDtoList(Collections.emptyList()))
+                .thenReturn(Collections.emptyList());
+        when(healthMetricRepository.findByUserId(1L)).thenReturn(Collections.emptyList());
+
+        UserDataExportDTO export = userService.exportCurrentUserData();
+
+        assertThat(export.getUsername()).isEqualTo("jane");
+        assertThat(export.getAccountType()).isEqualTo(AccountType.SANDBOX);
+    }
+
+    @Test
+    @DisplayName("deleteCurrentUserAccount should delete sandbox user and reject admin self-delete")
+    void deleteCurrentUserAccount_deletesSandboxAndRejectsAdmin() {
+        userService.deleteCurrentUserAccount();
+        verify(userRepository).delete(currentUser);
+
+        currentUser.setAccountType(AccountType.ADMIN);
+        currentUser.setRoles(Set.of(Role.ADMIN));
+        assertThrows(IllegalArgumentException.class, () -> userService.deleteCurrentUserAccount());
     }
 
     @Test
@@ -138,6 +196,28 @@ class UserServiceImplTest {
 
         assertThat(target.getRoles()).contains(Role.ADMIN);
         verify(userRepository).save(target);
+    }
+
+    @Test
+    @DisplayName(
+            "demoteUserFromAdmin should prevent self-demotion and remove ADMIN role from others")
+    void demoteUserFromAdmin_preventsSelfDemoteAndDemotesOther() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> userService.demoteUserFromAdmin(currentUser.getUsername()));
+        verify(userRepository, never()).save(any(User.class));
+
+        User otherAdmin = new User();
+        otherAdmin.setUsername("otherAdmin");
+        otherAdmin.setRoles(new HashSet<>(Set.of(Role.USER, Role.ADMIN)));
+
+        when(userRepository.findByUsername("otherAdmin")).thenReturn(Optional.of(otherAdmin));
+
+        userService.demoteUserFromAdmin("otherAdmin");
+
+        assertThat(otherAdmin.getRoles()).doesNotContain(Role.ADMIN);
+        assertThat(otherAdmin.getRoles()).contains(Role.USER);
+        verify(userRepository).save(otherAdmin);
     }
 
     @Test

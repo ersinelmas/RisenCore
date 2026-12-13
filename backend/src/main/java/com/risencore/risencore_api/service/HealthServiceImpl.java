@@ -4,6 +4,7 @@ import com.risencore.risencore_api.domain.HealthMetric;
 import com.risencore.risencore_api.domain.HealthMetricType;
 import com.risencore.risencore_api.domain.User;
 import com.risencore.risencore_api.dto.HealthMetricDTO;
+import com.risencore.risencore_api.exception.QuotaExceededException;
 import com.risencore.risencore_api.exception.ResourceNotFoundException;
 import com.risencore.risencore_api.mapper.HealthMapper;
 import com.risencore.risencore_api.repository.HealthMetricRepository;
@@ -11,6 +12,7 @@ import com.risencore.risencore_api.repository.UserRepository;
 import java.util.List;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -24,10 +26,17 @@ public class HealthServiceImpl implements HealthService {
     private final UserRepository userRepository;
     private final HealthMapper healthMapper;
 
+    @Value("${app.quota.max-wellness-entries:200}")
+    private long maxWellnessPerUser = 200L;
+
     @Override
     @Transactional
     public HealthMetricDTO createMetric(HealthMetricDTO metricDTO) {
         User user = getCurrentUser();
+        if (healthMetricRepository.countByUserId(user.getId()) >= maxWellnessPerUser) {
+            throw new QuotaExceededException(
+                    "Wellness entry limit reached (" + maxWellnessPerUser + " items per account).");
+        }
 
         HealthMetric metric = healthMapper.healthMetricDTOToHealthMetric(metricDTO);
         metric.setUser(user);

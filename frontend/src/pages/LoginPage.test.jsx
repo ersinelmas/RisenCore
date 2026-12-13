@@ -1,12 +1,15 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import LoginPage from './LoginPage';
+
+const mockLoginDemo = vi.fn().mockResolvedValue({});
 
 // Mock hooks
 vi.mock('../hooks/useAuth', () => ({
     useAuth: () => ({
         login: vi.fn(),
+        loginDemo: mockLoginDemo,
     }),
 }));
 
@@ -29,25 +32,21 @@ vi.mock('react-hot-toast', () => ({
 }));
 
 describe('LoginPage', () => {
-    it('renders login form correctly', () => {
+    it('renders login form and demo CTA correctly', () => {
         render(
             <MemoryRouter>
                 <LoginPage />
             </MemoryRouter>
         );
 
-        // Check for title (using translation key)
         expect(screen.getByText('auth.welcomeBack')).toBeInTheDocument();
-
-        // Check for inputs
+        expect(screen.getByRole('button', { name: 'auth.tryDemo' })).toBeInTheDocument();
         expect(screen.getByLabelText('auth.username')).toBeInTheDocument();
         expect(screen.getByLabelText('auth.password')).toBeInTheDocument();
-
-        // Check for button
         expect(screen.getByRole('button', { name: 'auth.signIn' })).toBeInTheDocument();
     });
 
-    it('updates input values on change', () => {
+    it('updates input values on change and triggers demo login', async () => {
         render(
             <MemoryRouter>
                 <LoginPage />
@@ -62,5 +61,8 @@ describe('LoginPage', () => {
 
         expect(usernameInput.value).toBe('testuser');
         expect(passwordInput.value).toBe('password123');
+
+        fireEvent.click(screen.getByRole('button', { name: 'auth.tryDemo' }));
+        await waitFor(() => expect(mockLoginDemo).toHaveBeenCalledTimes(1));
     });
 });

@@ -35,6 +35,8 @@ apiClient.interceptors.response.use(
       // Cross-cutting authorization failure — most call sites don't special-case this,
       // so surface it globally rather than relying on every catch block to handle it.
       toast.error(i18n.t('common.forbidden'));
+    } else if (status === 429) {
+      toast.error(error.response?.data?.message || i18n.t('common.rateLimitExceeded'));
     } else if (!error.response) {
       // No response at all: timeout (ECONNABORTED) or the server/network is unreachable.
       // Call-site catch blocks read error.response.data.message, so a plain network

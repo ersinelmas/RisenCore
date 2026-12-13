@@ -12,4 +12,6 @@ public interface HabitRepository extends JpaRepository<Habit, Long> {
 
     @EntityGraph(attributePaths = "completions")
     List<Habit> findByUser(User user);
+
+    long countByUserId(Long userId);
 }

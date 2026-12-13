@@ -49,10 +49,9 @@ export const AuthProvider = ({ children }) => {
       if (decodedToken.exp * 1000 > Date.now()) {
         setUser({
           username: decodedToken.sub,
-          email: decodedToken.email,
-          firstName: decodedToken.firstName,
-          lastName: decodedToken.lastName,
           roles: decodedToken.roles || [],
+          accountType: decodedToken.accountType || 'SANDBOX',
+          expiresAt: decodedToken.expiresAt || null,
         });
         setToken(tokenToProcess);
         scheduleExpiryLogout(decodedToken.exp);
@@ -84,6 +83,14 @@ export const AuthProvider = ({ children }) => {
     return response;
   }, [processToken]);
 
+  const loginDemo = useCallback(async () => {
+    const response = await authService.startDemoSession();
+    const newToken = response.data.token;
+    localStorage.setItem('token', newToken);
+    processToken(newToken);
+    return response;
+  }, [processToken]);
+
   useEffect(() => clearExpiryTimer, [clearExpiryTimer]);
 
   const isAdmin = useMemo(() => user?.roles?.includes('ADMIN') || false, [user]);
@@ -92,11 +99,12 @@ export const AuthProvider = ({ children }) => {
     user,
     token,
     login,
+    loginDemo,
     logout,
     isAuthenticated: !!user,
     isAdmin,
     loading,
-  }), [user, token, loading, login, logout, isAdmin]);
+  }), [user, token, loading, login, loginDemo, logout, isAdmin]);
 
   return (
     <AuthContext.Provider value={value}>

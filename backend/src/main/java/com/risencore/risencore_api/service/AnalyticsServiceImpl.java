@@ -1,17 +1,25 @@
 package com.risencore.risencore_api.service;
 
 import com.risencore.risencore_api.domain.*;
+import com.risencore.risencore_api.dto.WeeklyInsightsDTO;
+import com.risencore.risencore_api.dto.WeeklyInsightsDTO.BudgetSummary;
+import com.risencore.risencore_api.dto.WeeklyInsightsDTO.HabitSummary;
+import com.risencore.risencore_api.dto.WeeklyInsightsDTO.InsightHighlight;
+import com.risencore.risencore_api.dto.WeeklyInsightsDTO.TaskSummary;
+import com.risencore.risencore_api.dto.WeeklyInsightsDTO.WellnessSummary;
 import com.risencore.risencore_api.repository.HabitRepository;
+import com.risencore.risencore_api.repository.HealthMetricRepository;
 import com.risencore.risencore_api.repository.TaskRepository;
 import com.risencore.risencore_api.repository.TransactionRepository;
-import com.risencore.risencore_api.repository.WeeklyReviewRepository;
-import java.time.DayOfWeek;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.ZoneOffset;
-import java.time.temporal.TemporalAdjusters;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -24,194 +32,366 @@ public class AnalyticsServiceImpl implements AnalyticsService {
     private final TaskRepository taskRepository;
     private final TransactionRepository transactionRepository;
     private final HabitRepository habitRepository;
-    private final WeeklyReviewRepository weeklyReviewRepository;
+    private final HealthMetricRepository healthMetricRepository;
     private final UserService userService;
-    private final AIService aiService;
 
     @Override
-    @Transactional
-    public String generateWeeklyReview() {
+    @Transactional(readOnly = true)
+    public WeeklyInsightsDTO generateWeeklyReview() {
         User currentUser = userService.getCurrentUser();
-        LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
+        LocalDate today = LocalDate.now(ZoneOffset.UTC);
+        LocalDate periodStart = today.minusDays(6);
+        LocalDate prevStart = today.minusDays(13);
+        LocalDate prevEnd = today.minusDays(7);
 
-        // 1. Determine the "current review window"
-        // Logic: A review is available for the week ending on the most recent Sunday at
-        // 19:00.
-        // If today is Sunday and it's before 19:00, we show the PREVIOUS week's review
-        // (or wait).
-        // If today is Sunday and it's after 19:00, we show THIS week's review.
+        List<Task> allTasks = taskRepository.findByUserIdOrderByCreatedAtDesc(currentUser.getId());
+        List<Habit> habits = habitRepository.findByUser(currentUser);
+        List<Transaction> allTransactions =
+                transactionRepository.findByUserIdOrderByTransactionDateDesc(currentUser.getId());
+        List<HealthMetric> currentWellness =
+                healthMetricRepository
+                        .findByUserIdAndDateAfter(currentUser.getId(), periodStart.minusDays(1))
+                        .stream()
+                        .filter(m -> !m.getDate().isAfter(today))
+                        .toList();
 
-        LocalDateTime currentReviewWeekStart = calculateReviewWeekStart(now);
+        TaskSummary taskSummary =
+                buildTaskSummary(allTasks, periodStart, today, prevStart, prevEnd);
+        HabitSummary habitSummary =
+                buildHabitSummary(habits, periodStart, today, prevStart, prevEnd);
+        BudgetSummary budgetSummary =
+                buildBudgetSummary(allTransactions, periodStart, today, prevStart, prevEnd);
+        WellnessSummary wellnessSummary = buildWellnessSummary(currentWellness);
 
-        // 2. Check if we already have a generated review for this window
-        Optional<WeeklyReview> existingReview =
-                weeklyReviewRepository.findByUserAndWeekStartDate(
-                        currentUser, currentReviewWeekStart);
+        int wellnessActiveDays =
+                (int) currentWellness.stream().map(HealthMetric::getDate).distinct().count();
 
-        if (existingReview.isPresent()) {
-            return existingReview.get().getReviewText();
-        }
+        boolean hasActivity =
+                taskSummary.total() > 0
+                        || taskSummary.pending() > 0
+                        || habitSummary.completionsThisWeek() > 0
+                        || !allTransactions.isEmpty()
+                        || wellnessSummary.totalEntries() > 0;
 
-        // 3. If not, generate a new one
-        // Gather data from the week defined by currentReviewWeekStart
-        LocalDateTime weekStart = currentReviewWeekStart;
-        LocalDateTime weekEnd = weekStart.plusDays(7);
+        int overallScore =
+                computeOverallScore(
+                        hasActivity,
+                        taskSummary,
+                        !habits.isEmpty(),
+                        habitSummary.consistencyRate(),
+                        wellnessActiveDays);
 
-        List<Task> recentTasks = taskRepository.findByUserAndCreatedAtAfter(currentUser, weekStart);
-        // Note: You might want to filter tasks strictly between weekStart and weekEnd
-        // if you want precise weekly buckets.
-        // For now, "after weekStart" is close enough to "last 7 days" logic if run on
-        // Sunday.
+        List<InsightHighlight> highlights =
+                buildHighlights(
+                        hasActivity, taskSummary, habitSummary, budgetSummary, wellnessActiveDays);
 
-        List<Transaction> recentTransactions =
-                transactionRepository.findByUserAndTransactionDateAfter(
-                        currentUser, weekStart.toLocalDate());
-        List<Habit> allHabits = habitRepository.findByUser(currentUser);
-
-        String prompt =
-                buildWeeklyReviewPrompt(
-                        currentUser,
-                        recentTasks,
-                        recentTransactions,
-                        allHabits,
-                        weekStart.toLocalDate(),
-                        weekEnd.toLocalDate());
-        String generatedText = aiService.generateTextFromPrompt(prompt);
-
-        // 4. Save the new review
-        WeeklyReview newReview = new WeeklyReview();
-        newReview.setUser(currentUser);
-        newReview.setReviewText(generatedText);
-        newReview.setGeneratedAt(now);
-        newReview.setWeekStartDate(currentReviewWeekStart);
-        weeklyReviewRepository.save(newReview);
-
-        return generatedText;
+        return new WeeklyInsightsDTO(
+                periodStart,
+                today,
+                overallScore,
+                hasActivity,
+                taskSummary,
+                habitSummary,
+                budgetSummary,
+                wellnessSummary,
+                highlights);
     }
 
-    private LocalDateTime calculateReviewWeekStart(LocalDateTime now) {
-        // We want the review to be available every Sunday at 19:00.
-        // So if now is Sunday 20:00, the review period is the previous Mon-Sun.
-        // Let's define "Week Start" as the Monday BEFORE the review release.
+    private TaskSummary buildTaskSummary(
+            List<Task> allTasks,
+            LocalDate periodStart,
+            LocalDate periodEnd,
+            LocalDate prevStart,
+            LocalDate prevEnd) {
+        List<Task> currentTasks =
+                allTasks.stream()
+                        .filter(
+                                t ->
+                                        t.getCreatedAt() == null
+                                                || isWithin(
+                                                        t.getCreatedAt().toLocalDate(),
+                                                        periodStart,
+                                                        periodEnd))
+                        .toList();
+        int total = currentTasks.size();
+        int completed = (int) currentTasks.stream().filter(Task::isCompleted).count();
+        int pending = (int) allTasks.stream().filter(t -> !t.isCompleted()).count();
+        int completionRate = total == 0 ? 0 : (int) Math.round(completed * 100.0 / total);
 
-        // Find the most recent Sunday (or today if it is Sunday)
-        LocalDateTime lastSunday = now.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
+        int prevCompleted =
+                (int)
+                        allTasks.stream()
+                                .filter(Task::isCompleted)
+                                .filter(
+                                        t ->
+                                                t.getCreatedAt() != null
+                                                        && isWithin(
+                                                                t.getCreatedAt().toLocalDate(),
+                                                                prevStart,
+                                                                prevEnd))
+                                .count();
 
-        // If today is Sunday but BEFORE 19:00, we fall back to the PREVIOUS Sunday.
-        if (now.getDayOfWeek() == DayOfWeek.SUNDAY && now.getHour() < 19) {
-            lastSunday = lastSunday.minusWeeks(1);
-        } else if (now.getDayOfWeek() != DayOfWeek.SUNDAY
-                && now.isBefore(lastSunday.withHour(19))) {
-            // This case handles if we are e.g. Monday but using previousOrSame(Sunday)
-            // might jump forward if we aren't careful,
-            // but previousOrSame(Sunday) on Monday returns the PREVIOUS Sunday, so we are
-            // good.
-            // Actually, let's simplify.
-        }
-
-        // Simplified Logic:
-        // 1. Get the potential "release time" for this week: This coming Sunday 19:00?
-        // No, that's future.
-        // We want the MOST RECENT past "Sunday 19:00".
-
-        LocalDateTime candidate =
-                now.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY))
-                        .withHour(19)
-                        .withMinute(0)
-                        .withSecond(0)
-                        .withNano(0);
-
-        if (now.isBefore(candidate)) {
-            // We are on Sunday before 19:00, so go back a week
-            candidate = candidate.minusWeeks(1);
-        }
-
-        // The "Week Start" that this review covers is 7 days before that Sunday 19:00
-        // (roughly).
-        // Or we can just use the candidate timestamp as the unique key for the week.
-        // Let's use the candidate timestamp (Sunday 19:00) as the "Week Start" key for
-        // simplicity in the DB,
-        // effectively meaning "The review released on [Date]".
-
-        return candidate;
+        return new TaskSummary(total, completed, pending, completionRate, prevCompleted);
     }
 
-    private String buildWeeklyReviewPrompt(
-            User user,
-            List<Task> tasks,
-            List<Transaction> transactions,
+    private HabitSummary buildHabitSummary(
             List<Habit> habits,
-            LocalDate start,
-            LocalDate end) {
-        StringBuilder sb = new StringBuilder();
-        sb.append(
-                "You are RisenCore, a friendly, insightful, and motivating digital life assistant. ");
-        sb.append("Your persona is supportive and slightly informal, like a personal coach. ");
-        sb.append(
-                "DO NOT start your response with conversational filler like 'Of course!', 'Certainly!', or 'Here is your review'. ");
-        sb.append(
-                "You must begin your response DIRECTLY with the greeting to the user. For example: 'Hey [User's Name], let's see how your week went!'\n\n");
+            LocalDate periodStart,
+            LocalDate periodEnd,
+            LocalDate prevStart,
+            LocalDate prevEnd) {
+        int completionsThisWeek = 0;
+        int prevCompletions = 0;
+        String topHabitName = null;
+        int topHabitCount = 0;
+        int longestStreak = 0;
+        int expectedTargets = 0;
 
-        sb.append("Your task is to analyze the following JSON data for the user '")
-                .append(user.getFirstName())
-                .append("' ");
-        sb.append("for the period ").append(start).append(" to ").append(end).append(". ");
-        sb.append(
-                "Generate a short, encouraging weekly review consisting of 3 to 4 bullet points. ");
-        sb.append(
-                "Focus on finding at least one interesting pattern or a significant achievement. ");
-        sb.append(
-                "Use Markdown for formatting (e.g., use '*' for bullet points and '**' for bold text).\n\n");
+        for (Habit habit : habits) {
+            expectedTargets += Math.max(habit.getTargetCount(), 1);
+            Set<LocalDate> dates =
+                    habit.getCompletions().stream()
+                            .map(HabitCompletion::getCompletionDate)
+                            .collect(Collectors.toSet());
 
-        sb.append("Here is the user's data:\n");
-        sb.append("```json\n");
+            int thisWeekCount =
+                    (int) dates.stream().filter(d -> isWithin(d, periodStart, periodEnd)).count();
+            int lastWeekCount =
+                    (int) dates.stream().filter(d -> isWithin(d, prevStart, prevEnd)).count();
 
-        // Tasks Data
-        String tasksJson =
-                tasks.stream()
-                        .map(
-                                t ->
-                                        String.format(
-                                                "{\"description\": \"%s\", \"completed\": %b}",
-                                                t.getDescription().replace("\"", "'"),
-                                                t.isCompleted()))
-                        .collect(Collectors.joining(", ", "[", "]"));
-        sb.append("{\"tasks\": ").append(tasksJson).append(",\n");
+            completionsThisWeek += thisWeekCount;
+            prevCompletions += lastWeekCount;
 
-        // Transactions Data
-        String transactionsJson =
-                transactions.stream()
-                        .map(
-                                t ->
-                                        String.format(
-                                                "{\"type\": \"%s\", \"category\": \"%s\", \"amount\": %.2f}",
-                                                t.getType(), t.getCategory(), t.getAmount()))
-                        .collect(Collectors.joining(", ", "[", "]"));
-        sb.append("\"transactions\": ").append(transactionsJson).append(",\n");
+            if (thisWeekCount > topHabitCount) {
+                topHabitCount = thisWeekCount;
+                topHabitName = habit.getName();
+            }
 
-        // Habits Data
-        String habitsJson =
-                habits.stream()
-                        .map(
-                                h -> {
-                                    long completionsLastWeek =
-                                            h.getCompletions().stream()
-                                                    .filter(
-                                                            c ->
-                                                                    c.getCompletionDate()
-                                                                            .isAfter(start))
-                                                    .count();
-                                    return String.format(
-                                            "{\"name\": \"%s\", \"completions_last_week\": %d}",
-                                            h.getName().replace("\"", "'"), completionsLastWeek);
-                                })
-                        .collect(Collectors.joining(", ", "[", "]"));
-        sb.append("\"habits\": ").append(habitsJson).append("}\n");
+            longestStreak = Math.max(longestStreak, computeStreak(dates, periodEnd));
+        }
 
-        sb.append("```\n\n");
+        int consistencyRate =
+                expectedTargets == 0
+                        ? 0
+                        : Math.min(
+                                100,
+                                (int) Math.round(completionsThisWeek * 100.0 / expectedTargets));
 
-        sb.append("Now, generate the review, starting directly with the greeting.");
+        return new HabitSummary(
+                habits.size(),
+                completionsThisWeek,
+                prevCompletions,
+                topHabitName,
+                longestStreak,
+                consistencyRate);
+    }
 
-        return sb.toString();
+    private int computeStreak(Set<LocalDate> completionDates, LocalDate today) {
+        if (completionDates.isEmpty()) {
+            return 0;
+        }
+        LocalDate cursor = completionDates.contains(today) ? today : today.minusDays(1);
+        int streak = 0;
+        while (completionDates.contains(cursor)) {
+            streak++;
+            cursor = cursor.minusDays(1);
+        }
+        return streak;
+    }
+
+    private BudgetSummary buildBudgetSummary(
+            List<Transaction> allTransactions,
+            LocalDate periodStart,
+            LocalDate periodEnd,
+            LocalDate prevStart,
+            LocalDate prevEnd) {
+        List<Transaction> currentTx =
+                allTransactions.stream()
+                        .filter(tx -> isWithin(tx.getTransactionDate(), periodStart, periodEnd))
+                        .toList();
+        List<Transaction> prevTx =
+                allTransactions.stream()
+                        .filter(tx -> isWithin(tx.getTransactionDate(), prevStart, prevEnd))
+                        .toList();
+
+        BigDecimal income = sumByType(currentTx, TransactionType.INCOME);
+        BigDecimal expense = sumByType(currentTx, TransactionType.EXPENSE);
+        BigDecimal netBalance = income.subtract(expense);
+        BigDecimal prevExpense = sumByType(prevTx, TransactionType.EXPENSE);
+
+        Integer expenseChangePercent = null;
+        if (prevExpense.compareTo(BigDecimal.ZERO) > 0) {
+            expenseChangePercent =
+                    expense.subtract(prevExpense)
+                            .multiply(BigDecimal.valueOf(100))
+                            .divide(prevExpense, 0, RoundingMode.HALF_UP)
+                            .intValue();
+        }
+
+        Map<Category, BigDecimal> byCategory =
+                currentTx.stream()
+                        .filter(tx -> tx.getType() == TransactionType.EXPENSE)
+                        .collect(
+                                Collectors.groupingBy(
+                                        Transaction::getCategory,
+                                        Collectors.reducing(
+                                                BigDecimal.ZERO,
+                                                Transaction::getAmount,
+                                                BigDecimal::add)));
+
+        Map.Entry<Category, BigDecimal> topCategory =
+                byCategory.entrySet().stream()
+                        .max(Comparator.comparing(Map.Entry::getValue))
+                        .orElse(null);
+
+        return new BudgetSummary(
+                income,
+                expense,
+                netBalance,
+                prevExpense,
+                expenseChangePercent,
+                topCategory != null ? topCategory.getKey().name() : null,
+                topCategory != null
+                        ? topCategory.getValue().setScale(2, RoundingMode.HALF_UP)
+                        : null);
+    }
+
+    private BigDecimal sumByType(List<Transaction> transactions, TransactionType type) {
+        return transactions.stream()
+                .filter(tx -> tx.getType() == type)
+                .map(Transaction::getAmount)
+                .reduce(BigDecimal.ZERO, BigDecimal::add)
+                .setScale(2, RoundingMode.HALF_UP);
+    }
+
+    private WellnessSummary buildWellnessSummary(List<HealthMetric> entries) {
+        return new WellnessSummary(
+                entries.size(),
+                averageFor(entries, HealthMetricType.WATER, 1),
+                averageFor(entries, HealthMetricType.SLEEP, 1),
+                sumFor(entries, HealthMetricType.EXERCISE, 0),
+                averageFor(entries, HealthMetricType.STEPS, 0));
+    }
+
+    private Double averageFor(
+            List<HealthMetric> entries, HealthMetricType type, int decimalPlaces) {
+        var values =
+                entries.stream()
+                        .filter(e -> e.getType() == type)
+                        .mapToDouble(HealthMetric::getValue)
+                        .summaryStatistics();
+        if (values.getCount() == 0) {
+            return null;
+        }
+        return round(values.getAverage(), decimalPlaces);
+    }
+
+    private Double sumFor(List<HealthMetric> entries, HealthMetricType type, int decimalPlaces) {
+        var values =
+                entries.stream()
+                        .filter(e -> e.getType() == type)
+                        .mapToDouble(HealthMetric::getValue)
+                        .summaryStatistics();
+        if (values.getCount() == 0) {
+            return null;
+        }
+        return round(values.getSum(), decimalPlaces);
+    }
+
+    private double round(double value, int decimalPlaces) {
+        return BigDecimal.valueOf(value)
+                .setScale(decimalPlaces, RoundingMode.HALF_UP)
+                .doubleValue();
+    }
+
+    private int computeOverallScore(
+            boolean hasActivity,
+            TaskSummary taskSummary,
+            boolean hasHabits,
+            int habitConsistency,
+            int wellnessActiveDays) {
+        if (!hasActivity) {
+            return 0;
+        }
+        double taskScore = taskSummary.total() > 0 ? taskSummary.completionRate() : 50.0;
+        double habitScore = hasHabits ? habitConsistency : 0.0;
+        double wellnessScore = Math.min(100.0, (wellnessActiveDays / 5.0) * 100.0);
+
+        double weighted = (taskScore * 0.35) + (habitScore * 0.35) + (wellnessScore * 0.30);
+        return (int) Math.min(100, Math.max(0, Math.round(weighted)));
+    }
+
+    private List<InsightHighlight> buildHighlights(
+            boolean hasActivity,
+            TaskSummary taskSummary,
+            HabitSummary habitSummary,
+            BudgetSummary budgetSummary,
+            int wellnessActiveDays) {
+        List<InsightHighlight> highlights = new ArrayList<>();
+        if (!hasActivity) {
+            highlights.add(new InsightHighlight("GET_STARTED", "info", Map.of()));
+            return highlights;
+        }
+
+        if (taskSummary.total() > 0 && taskSummary.completionRate() >= 70) {
+            highlights.add(
+                    new InsightHighlight(
+                            "HIGH_PRODUCTIVITY",
+                            "positive",
+                            Map.of(
+                                    "rate", taskSummary.completionRate(),
+                                    "completed", taskSummary.completed())));
+        } else if (taskSummary.pending() > 0) {
+            highlights.add(
+                    new InsightHighlight(
+                            "PENDING_TASKS_REMINDER",
+                            "info",
+                            Map.of("count", taskSummary.pending())));
+        }
+
+        if (habitSummary.longestStreakDays() >= 3 && habitSummary.topHabitName() != null) {
+            highlights.add(
+                    new InsightHighlight(
+                            "STRONG_HABIT_STREAK",
+                            "positive",
+                            Map.of(
+                                    "habit", habitSummary.topHabitName(),
+                                    "days", habitSummary.longestStreakDays())));
+        }
+
+        if (budgetSummary.expenseChangePercent() != null) {
+            int delta = budgetSummary.expenseChangePercent();
+            if (delta <= -10) {
+                highlights.add(
+                        new InsightHighlight(
+                                "EXPENSE_REDUCED", "positive", Map.of("percent", Math.abs(delta))));
+            } else if (delta >= 15) {
+                highlights.add(
+                        new InsightHighlight(
+                                "EXPENSE_INCREASED", "warning", Map.of("percent", delta)));
+            }
+        }
+
+        if (budgetSummary.topExpenseCategory() != null) {
+            highlights.add(
+                    new InsightHighlight(
+                            "TOP_EXPENSE_CATEGORY",
+                            "info",
+                            Map.of(
+                                    "category", budgetSummary.topExpenseCategory(),
+                                    "amount", budgetSummary.topExpenseAmount())));
+        }
+
+        if (wellnessActiveDays >= 3 && highlights.size() < 4) {
+            highlights.add(
+                    new InsightHighlight(
+                            "WELLNESS_CONSISTENT", "positive", Map.of("days", wellnessActiveDays)));
+        }
+
+        return highlights.stream().limit(4).toList();
+    }
+
+    private boolean isWithin(LocalDate date, LocalDate start, LocalDate end) {
+        return date != null && !date.isBefore(start) && !date.isAfter(end);
     }
 }

@@ -2,33 +2,27 @@ package com.risencore.risencore_api.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 
-import com.risencore.risencore_api.domain.Habit;
-import com.risencore.risencore_api.domain.Task;
-import com.risencore.risencore_api.domain.Transaction;
-import com.risencore.risencore_api.domain.TransactionType;
-import com.risencore.risencore_api.domain.User;
-import com.risencore.risencore_api.domain.WeeklyReview;
+import com.risencore.risencore_api.domain.*;
+import com.risencore.risencore_api.dto.WeeklyInsightsDTO;
 import com.risencore.risencore_api.repository.HabitRepository;
+import com.risencore.risencore_api.repository.HealthMetricRepository;
 import com.risencore.risencore_api.repository.TaskRepository;
 import com.risencore.risencore_api.repository.TransactionRepository;
-import com.risencore.risencore_api.repository.WeeklyReviewRepository;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.Collections;
-import java.util.Optional;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.MockedStatic;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
@@ -40,84 +34,99 @@ class AnalyticsServiceImplTest {
 
     @Mock private HabitRepository habitRepository;
 
-    @Mock private WeeklyReviewRepository weeklyReviewRepository;
+    @Mock private HealthMetricRepository healthMetricRepository;
 
     @Mock private UserService userService;
-
-    @Mock private AIService aiService;
 
     @InjectMocks private AnalyticsServiceImpl analyticsService;
 
     private User user;
-    private LocalDateTime fixedNow;
 
     @BeforeEach
     void setUp() {
         user = new User();
         user.setId(1L);
-        user.setFirstName("Test");
-        fixedNow = LocalDateTime.of(2024, 9, 15, 20, 0); // Sunday 20:00 UTC
+        user.setUsername("analyticsUser");
 
         when(userService.getCurrentUser()).thenReturn(user);
     }
 
     @Test
-    @DisplayName("generateWeeklyReview should return cached review when present")
-    void generateWeeklyReview_usesCachedValue() {
-        LocalDateTime weekStart = LocalDateTime.of(2024, 9, 15, 19, 0);
-        WeeklyReview existing = new WeeklyReview();
-        existing.setReviewText("cached");
-        existing.setWeekStartDate(weekStart);
+    @DisplayName("generateWeeklyReview should return zero score and GET_STARTED when no activity")
+    void generateWeeklyReview_noActivity() {
+        when(taskRepository.findByUserIdOrderByCreatedAtDesc(1L))
+                .thenReturn(Collections.emptyList());
+        when(habitRepository.findByUser(user)).thenReturn(Collections.emptyList());
+        when(transactionRepository.findByUserIdOrderByTransactionDateDesc(1L))
+                .thenReturn(Collections.emptyList());
+        when(healthMetricRepository.findByUserIdAndDateAfter(eq(1L), any(LocalDate.class)))
+                .thenReturn(Collections.emptyList());
 
-        when(weeklyReviewRepository.findByUserAndWeekStartDate(user, weekStart))
-                .thenReturn(Optional.of(existing));
+        WeeklyInsightsDTO insights = analyticsService.generateWeeklyReview();
 
-        try (MockedStatic<LocalDateTime> mocked =
-                org.mockito.Mockito.mockStatic(LocalDateTime.class)) {
-            mocked.when(() -> LocalDateTime.now(ZoneOffset.UTC)).thenReturn(fixedNow);
-
-            String result = analyticsService.generateWeeklyReview();
-
-            assertThat(result).isEqualTo("cached");
-            verify(aiService, never()).generateTextFromPrompt(any(String.class));
-        }
+        assertThat(insights.hasActivity()).isFalse();
+        assertThat(insights.overallScore()).isZero();
+        assertThat(insights.highlights()).extracting("code").containsExactly("GET_STARTED");
     }
 
     @Test
-    @DisplayName("generateWeeklyReview should build prompt, call AI service and persist review")
-    void generateWeeklyReview_generatesAndSaves() {
-        Task task = new Task();
-        task.setDescription("Task");
+    @DisplayName("generateWeeklyReview should compute local scores, streaks, and budget deltas")
+    void generateWeeklyReview_computesScoresAndHighlights() {
+        LocalDate today = LocalDate.now(ZoneOffset.UTC);
+        LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
 
-        Transaction transaction = new Transaction();
-        transaction.setAmount(new BigDecimal("5.00"));
-        transaction.setType(TransactionType.EXPENSE);
-        transaction.setTransactionDate(LocalDate.now());
+        Task doneTask = new Task();
+        doneTask.setDescription("Finish report");
+        doneTask.setCompleted(true);
+        doneTask.setCreatedAt(now.minusDays(1));
 
         Habit habit = new Habit();
-        habit.setName("Drink water");
+        habit.setName("Morning Reading");
+        habit.setTargetCount(3);
         habit.setUser(user);
-
-        when(taskRepository.findByUserAndCreatedAtAfter(any(User.class), any(LocalDateTime.class)))
-                .thenReturn(Collections.singletonList(task));
-        when(transactionRepository.findByUserAndTransactionDateAfter(
-                        any(User.class), any(LocalDate.class)))
-                .thenReturn(Collections.singletonList(transaction));
-        when(habitRepository.findByUser(user)).thenReturn(Collections.singletonList(habit));
-        when(weeklyReviewRepository.findByUserAndWeekStartDate(
-                        any(User.class), any(LocalDateTime.class)))
-                .thenReturn(Optional.empty());
-        when(aiService.generateTextFromPrompt(any(String.class))).thenReturn("generated");
-
-        try (MockedStatic<LocalDateTime> mocked =
-                org.mockito.Mockito.mockStatic(LocalDateTime.class)) {
-            mocked.when(() -> LocalDateTime.now(ZoneOffset.UTC)).thenReturn(fixedNow);
-
-            String result = analyticsService.generateWeeklyReview();
-
-            assertThat(result).isEqualTo("generated");
-            verify(weeklyReviewRepository).save(any(WeeklyReview.class));
-            verify(aiService).generateTextFromPrompt(any(String.class));
+        for (int i = 0; i < 3; i++) {
+            HabitCompletion c = new HabitCompletion();
+            c.setHabit(habit);
+            c.setCompletionDate(today.minusDays(i));
+            habit.getCompletions().add(c);
         }
+
+        Transaction thisWeekExpense = new Transaction();
+        thisWeekExpense.setAmount(new BigDecimal("50.00"));
+        thisWeekExpense.setCategory(Category.GROCERIES);
+        thisWeekExpense.setType(TransactionType.EXPENSE);
+        thisWeekExpense.setTransactionDate(today.minusDays(1));
+
+        Transaction prevWeekExpense = new Transaction();
+        prevWeekExpense.setAmount(new BigDecimal("100.00"));
+        prevWeekExpense.setCategory(Category.GROCERIES);
+        prevWeekExpense.setType(TransactionType.EXPENSE);
+        prevWeekExpense.setTransactionDate(today.minusDays(9));
+
+        HealthMetric water = new HealthMetric();
+        water.setType(HealthMetricType.WATER);
+        water.setValue(2.5);
+        water.setUnit("L");
+        water.setDate(today);
+
+        when(taskRepository.findByUserIdOrderByCreatedAtDesc(1L)).thenReturn(List.of(doneTask));
+        when(habitRepository.findByUser(user)).thenReturn(List.of(habit));
+        when(transactionRepository.findByUserIdOrderByTransactionDateDesc(1L))
+                .thenReturn(List.of(thisWeekExpense, prevWeekExpense));
+        when(healthMetricRepository.findByUserIdAndDateAfter(eq(1L), any(LocalDate.class)))
+                .thenReturn(List.of(water));
+
+        WeeklyInsightsDTO insights = analyticsService.generateWeeklyReview();
+
+        assertThat(insights.hasActivity()).isTrue();
+        assertThat(insights.overallScore()).isGreaterThan(50);
+        assertThat(insights.taskSummary().completionRate()).isEqualTo(100);
+        assertThat(insights.habitSummary().longestStreakDays()).isEqualTo(3);
+        assertThat(insights.budgetSummary().expenseChangePercent()).isEqualTo(-50);
+        assertThat(insights.budgetSummary().topExpenseCategory()).isEqualTo("GROCERIES");
+        assertThat(insights.wellnessSummary().avgWaterLiters()).isEqualTo(2.5);
+        assertThat(insights.highlights())
+                .extracting("code")
+                .contains("HIGH_PRODUCTIVITY", "STRONG_HABIT_STREAK", "EXPENSE_REDUCED");
     }
 }

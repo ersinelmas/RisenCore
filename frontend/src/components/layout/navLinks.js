@@ -6,7 +6,7 @@ import {
   FiShield,
   FiTrendingUp,
   FiActivity,
-  FiCpu,
+  FiBarChart2,
 } from "react-icons/fi";
 
 export const NAV_LINKS = [
@@ -15,7 +15,7 @@ export const NAV_LINKS = [
   { to: "/habits", icon: FiTrendingUp, labelKey: "sidebar.habits" },
   { to: "/finance", icon: FiCreditCard, labelKey: "sidebar.finance" },
   { to: "/health", icon: FiActivity, labelKey: "sidebar.health" },
-  { to: "/weekly-review", icon: FiCpu, labelKey: "sidebar.weeklyReview", variant: "ai" },
+  { to: "/weekly-review", icon: FiBarChart2, labelKey: "sidebar.weeklyReview", variant: "ai" },
   { to: "/profile", icon: FiUser, labelKey: "sidebar.profile" },
 ];
 

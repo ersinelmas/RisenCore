@@ -10,7 +10,8 @@ function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
+  const [demoLoading, setDemoLoading] = useState(false);
+  const { login, loginDemo } = useAuth();
   const navigate = useNavigate();
   const { t } = useTranslation();
 
@@ -33,6 +34,22 @@ function LoginPage() {
     }
   };
 
+  const handleDemoLogin = async () => {
+    setDemoLoading(true);
+    try {
+      await loginDemo();
+      toast.success(t("auth.demoStarted"));
+      navigate("/");
+    } catch (err) {
+      const errorMessage =
+        err.response?.data?.message || t("auth.demoFailed");
+      toast.error(errorMessage);
+      console.error("Demo session failed:", err);
+    } finally {
+      setDemoLoading(false);
+    }
+  };
+
   return (
     <AuthLayout>
       <div className={styles.formWrapper}>
@@ -40,6 +57,17 @@ function LoginPage() {
         <p className={styles.subtitle}>
           {t("auth.enterCredentials")}
         </p>
+
+        <button
+          type="button"
+          onClick={handleDemoLogin}
+          disabled={demoLoading || loading}
+          className={styles.demoButton}
+        >
+          {demoLoading ? t("auth.startingDemo") : t("auth.tryDemo")}
+        </button>
+
+        <div className={styles.divider}>{t("auth.orSignIn")}</div>
 
         <form onSubmit={handleLogin}>
           <div className={styles.inputGroup}>
@@ -71,7 +99,7 @@ function LoginPage() {
             />
           </div>
           <div className={styles.formActions}>
-            <button type="submit" disabled={loading} className={styles.button}>
+            <button type="submit" disabled={loading || demoLoading} className={styles.button}>
               {loading ? t("auth.signingIn") : t("auth.signIn")}
             </button>
           </div>
@@ -80,6 +108,8 @@ function LoginPage() {
         <p className={styles.linkText}>
           {t("auth.dontHaveAccount")} <Link to="/register">{t("auth.createOne")}</Link>
         </p>
+
+        <p className={styles.disclaimer}>{t("auth.demoDisclaimer")}</p>
       </div>
     </AuthLayout>
   );

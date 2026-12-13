@@ -5,12 +5,14 @@ import com.risencore.risencore_api.domain.User;
 import com.risencore.risencore_api.dto.CategoryExpenseDTO;
 import com.risencore.risencore_api.dto.CreateTransactionDTO;
 import com.risencore.risencore_api.dto.TransactionDTO;
+import com.risencore.risencore_api.exception.QuotaExceededException;
 import com.risencore.risencore_api.exception.ResourceNotFoundException;
 import com.risencore.risencore_api.mapper.TransactionMapper;
 import com.risencore.risencore_api.repository.TransactionRepository;
 import com.risencore.risencore_api.repository.UserRepository;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,6 +24,9 @@ public class TransactionServiceImpl implements TransactionService {
     private final TransactionRepository transactionRepository;
     private final UserRepository userRepository;
     private final TransactionMapper transactionMapper;
+
+    @Value("${app.quota.max-transactions:200}")
+    private long maxTransactionsPerUser = 200L;
 
     @Override
     @Transactional(readOnly = true)
@@ -36,6 +41,12 @@ public class TransactionServiceImpl implements TransactionService {
     @Transactional
     public TransactionDTO createTransactionForCurrentUser(CreateTransactionDTO createDto) {
         User currentUser = getCurrentUser();
+        if (transactionRepository.countByUserId(currentUser.getId()) >= maxTransactionsPerUser) {
+            throw new QuotaExceededException(
+                    "Transaction limit reached ("
+                            + maxTransactionsPerUser
+                            + " items per account).");
+        }
         Transaction transaction = transactionMapper.toEntity(createDto);
         transaction.setUser(currentUser);
 

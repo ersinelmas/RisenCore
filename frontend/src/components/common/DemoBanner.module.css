@@ -1,0 +1,21 @@
+.banner {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1rem;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: rgba(79, 70, 229, 0.08);
+  border: 1px solid rgba(79, 70, 229, 0.25);
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.icon {
+  color: var(--color-accent);
+  flex-shrink: 0;
+  font-size: 1.05rem;
+}

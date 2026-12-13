@@ -57,10 +57,13 @@ public class JwtService {
                         .collect(Collectors.toList());
         extraClaims.put("roles", roles);
 
-        if (userDetails instanceof User) {
-            extraClaims.put("email", ((User) userDetails).getEmail());
-            extraClaims.put("firstName", ((User) userDetails).getFirstName());
-            extraClaims.put("lastName", ((User) userDetails).getLastName());
+        if (userDetails instanceof User user) {
+            if (user.getAccountType() != null) {
+                extraClaims.put("accountType", user.getAccountType().name());
+            }
+            if (user.getExpiresAt() != null) {
+                extraClaims.put("expiresAt", user.getExpiresAt().toString());
+            }
         }
 
         return Jwts.builder()

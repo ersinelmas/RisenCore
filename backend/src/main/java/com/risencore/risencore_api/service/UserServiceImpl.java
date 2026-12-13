@@ -1,14 +1,29 @@
 package com.risencore.risencore_api.service;
 
+import com.risencore.risencore_api.domain.AccountType;
 import com.risencore.risencore_api.domain.Role;
 import com.risencore.risencore_api.domain.User;
 import com.risencore.risencore_api.dto.ChangePasswordRequestDTO;
+import com.risencore.risencore_api.dto.HealthMetricDTO;
+import com.risencore.risencore_api.dto.TaskResponseDTO;
 import com.risencore.risencore_api.dto.UserDTO;
+import com.risencore.risencore_api.dto.UserDataExportDTO;
 import com.risencore.risencore_api.exception.ResourceNotFoundException;
+import com.risencore.risencore_api.mapper.HabitMapper;
+import com.risencore.risencore_api.mapper.HealthMapper;
+import com.risencore.risencore_api.mapper.TaskMapper;
+import com.risencore.risencore_api.mapper.TransactionMapper;
 import com.risencore.risencore_api.mapper.UserMapper;
+import com.risencore.risencore_api.repository.HabitRepository;
+import com.risencore.risencore_api.repository.HealthMetricRepository;
+import com.risencore.risencore_api.repository.TaskRepository;
+import com.risencore.risencore_api.repository.TransactionRepository;
 import com.risencore.risencore_api.repository.UserRepository;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -21,6 +36,14 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
+    private final TaskRepository taskRepository;
+    private final HabitRepository habitRepository;
+    private final TransactionRepository transactionRepository;
+    private final HealthMetricRepository healthMetricRepository;
+    private final TaskMapper taskMapper;
+    private final HabitMapper habitMapper;
+    private final TransactionMapper transactionMapper;
+    private final HealthMapper healthMapper;
 
     @Override
     @Transactional(readOnly = true)
@@ -31,30 +54,66 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public void changePassword(ChangePasswordRequestDTO request) {
-        // 1. Get the username of the currently authenticated user in a safe way.
-        String currentUsername = SecurityContextHolder.getContext().getAuthentication().getName();
-        User currentUser =
-                userRepository
-                        .findByUsername(currentUsername)
-                        .orElseThrow(
-                                () ->
-                                        new IllegalStateException(
-                                                "Authenticated user not found in database"));
+        User currentUser = getCurrentUser();
 
-        // 2. Check if the current password is correct
+        if (currentUser.getAccountType() == AccountType.DEMO) {
+            throw new IllegalArgumentException(
+                    "Password cannot be changed for temporary demo accounts.");
+        }
+
         if (!passwordEncoder.matches(request.getCurrentPassword(), currentUser.getPassword())) {
             throw new IllegalArgumentException("Wrong current password");
         }
 
-        // 3. Check if the new passwords match
         if (!request.getNewPassword().equals(request.getConfirmationPassword())) {
             throw new IllegalArgumentException(
                     "New password and confirmation password do not match");
         }
 
-        // 4. Set the new password (encoded) and save the user
         currentUser.setPassword(passwordEncoder.encode(request.getNewPassword()));
         userRepository.save(currentUser);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public UserDataExportDTO exportCurrentUserData() {
+        User currentUser = getCurrentUser();
+
+        List<TaskResponseDTO> tasks =
+                taskRepository.findByUserIdOrderByCreatedAtDesc(currentUser.getId()).stream()
+                        .map(taskMapper::taskToTaskResponseDTO)
+                        .toList();
+        var habits = habitMapper.toDtoList(habitRepository.findByUser(currentUser));
+        var transactions =
+                transactionMapper.toDtoList(
+                        transactionRepository.findByUserIdOrderByTransactionDateDesc(
+                                currentUser.getId()));
+        List<HealthMetricDTO> wellness =
+                healthMetricRepository.findByUserId(currentUser.getId()).stream()
+                        .map(healthMapper::healthMetricToHealthMetricDTO)
+                        .toList();
+
+        return new UserDataExportDTO(
+                LocalDateTime.now(ZoneOffset.UTC),
+                currentUser.getUsername(),
+                currentUser.getAccountType(),
+                currentUser.getCreatedAt(),
+                currentUser.getExpiresAt(),
+                tasks,
+                habits,
+                transactions,
+                wellness);
+    }
+
+    @Override
+    @Transactional
+    public void deleteCurrentUserAccount() {
+        User currentUser = getCurrentUser();
+        if (currentUser.getAccountType() == AccountType.ADMIN
+                || currentUser.getRoles().contains(Role.ADMIN)) {
+            throw new IllegalArgumentException("Admin accounts cannot be self-deleted.");
+        }
+        userRepository.delete(currentUser);
     }
 
     @Override
@@ -75,6 +134,11 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public void demoteUserFromAdmin(String username) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && username.equals(auth.getName())) {
+            throw new IllegalArgumentException("Admin cannot demote their own account.");
+        }
+
         User user =
                 userRepository
                         .findByUsername(username)
@@ -94,20 +158,12 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public void deleteUser(Long userId) {
-        String currentUsername = SecurityContextHolder.getContext().getAuthentication().getName();
-        User currentUser =
-                userRepository
-                        .findByUsername(currentUsername)
-                        .orElseThrow(
-                                () ->
-                                        new IllegalStateException(
-                                                "Current admin user not found in database"));
+        User currentUser = getCurrentUser();
 
         if (currentUser.getId().equals(userId)) {
             throw new IllegalArgumentException("Admin cannot delete their own account.");
         }
 
-        // Use findById to ensure the user exists before attempting to delete
         User userToDelete =
                 userRepository
                         .findById(userId)

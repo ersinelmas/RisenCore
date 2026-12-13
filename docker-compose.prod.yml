@@ -28,7 +28,7 @@ services:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-db:5432/${DB_NAME}
       - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE:-prod}
     volumes:
-      - ./logs:/app/logs
+      - risencore-logs-prod:/app/logs
 
   risencore-frontend:
     build:
@@ -43,3 +43,4 @@ services:
 
 volumes:
   postgres-data-prod:
+  risencore-logs-prod:

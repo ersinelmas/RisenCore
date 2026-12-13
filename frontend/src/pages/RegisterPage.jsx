@@ -7,10 +7,7 @@ import AuthLayout from "../components/auth/AuthLayout";
 import { useTranslation } from "react-i18next";
 
 function RegisterPage() {
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
   const [username, setUsername] = useState("");
-  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -21,10 +18,7 @@ function RegisterPage() {
     setLoading(true);
     try {
       await authService.register({
-        firstName,
-        lastName,
-        username,
-        email,
+        username: username.trim(),
         password,
       });
       toast.success(t("auth.registerSuccess"));
@@ -47,32 +41,6 @@ function RegisterPage() {
 
         <form onSubmit={handleRegister}>
           <div className={styles.inputGroup}>
-            <label htmlFor="firstName" className={styles.label}>
-              {t("auth.firstName")}
-            </label>
-            <input
-              type="text"
-              id="firstName"
-              value={firstName}
-              onChange={(e) => setFirstName(e.target.value)}
-              required
-              className={styles.input}
-            />
-          </div>
-          <div className={styles.inputGroup}>
-            <label htmlFor="lastName" className={styles.label}>
-              {t("auth.lastName")}
-            </label>
-            <input
-              type="text"
-              id="lastName"
-              value={lastName}
-              onChange={(e) => setLastName(e.target.value)}
-              required
-              className={styles.input}
-            />
-          </div>
-          <div className={styles.inputGroup}>
             <label htmlFor="username" className={styles.label}>
               {t("auth.username")}
             </label>
@@ -82,22 +50,14 @@ function RegisterPage() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               required
+              minLength={3}
+              maxLength={20}
+              pattern="^[a-zA-Z0-9_.\-]+$"
               className={styles.input}
+              autoComplete="username"
             />
           </div>
-          <div className={styles.inputGroup}>
-            <label htmlFor="email" className={styles.label}>
-              {t("auth.email")}
-            </label>
-            <input
-              type="email"
-              id="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className={styles.input}
-            />
-          </div>
+
           <div className={styles.inputGroup}>
             <label htmlFor="password" className={styles.label}>
               {t("auth.password")}
@@ -108,8 +68,10 @@ function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              minLength={6}
+              minLength={8}
+              maxLength={64}
               className={styles.input}
+              autoComplete="new-password"
             />
           </div>
 
@@ -123,6 +85,8 @@ function RegisterPage() {
         <p className={styles.linkText}>
           {t("auth.alreadyHaveAccount")} <Link to="/login">{t("auth.signIn")}</Link>
         </p>
+
+        <p className={styles.disclaimer}>{t("auth.sandboxDisclaimer")}</p>
       </div>
     </AuthLayout>
   );

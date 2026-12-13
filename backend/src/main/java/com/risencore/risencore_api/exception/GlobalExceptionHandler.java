@@ -114,21 +114,20 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(errorResponse, HttpStatus.FORBIDDEN);
     }
 
-    // Handler for external AI provider (Gemini) failures, so the client sees a specific
-    // "AI review failed" message instead of the generic 500 fallback.
-    @ExceptionHandler(AIServiceException.class)
-    @ResponseStatus(HttpStatus.BAD_GATEWAY)
-    public ResponseEntity<ErrorResponseDTO> handleAIServiceException(
-            AIServiceException ex, HttpServletRequest request) {
-        logger.error("AI service call failed on {}", request.getRequestURI(), ex);
+    // Handler for quota and rate-limit enforcement errors so callers receive 429 Too Many Requests.
+    @ExceptionHandler(QuotaExceededException.class)
+    @ResponseStatus(HttpStatus.TOO_MANY_REQUESTS)
+    public ResponseEntity<ErrorResponseDTO> handleQuotaExceededException(
+            QuotaExceededException ex, HttpServletRequest request) {
+        logger.warn("Quota exceeded on {}: {}", request.getRequestURI(), ex.getMessage());
 
         ErrorResponseDTO errorResponse =
                 new ErrorResponseDTO(
-                        HttpStatus.BAD_GATEWAY.value(),
-                        "Bad Gateway",
-                        "The AI review service is currently unavailable. Please try again later.",
+                        HttpStatus.TOO_MANY_REQUESTS.value(),
+                        "Too Many Requests",
+                        ex.getMessage(),
                         request.getRequestURI());
-        return new ResponseEntity<>(errorResponse, HttpStatus.BAD_GATEWAY);
+        return new ResponseEntity<>(errorResponse, HttpStatus.TOO_MANY_REQUESTS);
     }
 
     // Generic handler for all other exceptions (fallback)

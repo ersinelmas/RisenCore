@@ -23,4 +23,6 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
     List<CategoryExpenseDTO> findExpenseSummaryByCategory(@Param("userId") Long userId);
 
     List<Transaction> findByUserAndTransactionDateAfter(User user, LocalDate date);
+
+    long countByUserId(Long userId);
 }

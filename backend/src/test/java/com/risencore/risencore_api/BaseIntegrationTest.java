@@ -3,6 +3,7 @@ package com.risencore.risencore_api;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.risencore.risencore_api.domain.AccountType;
 import com.risencore.risencore_api.domain.Role;
 import com.risencore.risencore_api.domain.User;
 import com.risencore.risencore_api.dto.LoginRequestDTO;
@@ -12,7 +13,8 @@ import com.risencore.risencore_api.repository.HealthMetricRepository;
 import com.risencore.risencore_api.repository.TaskRepository;
 import com.risencore.risencore_api.repository.TransactionRepository;
 import com.risencore.risencore_api.repository.UserRepository;
-import com.risencore.risencore_api.repository.WeeklyReviewRepository;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,8 +38,6 @@ public abstract class BaseIntegrationTest {
 
     @Autowired protected HabitCompletionRepository habitCompletionRepository;
 
-    @Autowired protected WeeklyReviewRepository weeklyReviewRepository;
-
     @Autowired protected TransactionRepository transactionRepository;
 
     @Autowired protected TaskRepository taskRepository;
@@ -52,7 +52,6 @@ public abstract class BaseIntegrationTest {
         habitCompletionRepository.deleteAll();
         habitRepository.deleteAll();
         healthMetricRepository.deleteAll();
-        weeklyReviewRepository.deleteAll();
         transactionRepository.deleteAll();
         taskRepository.deleteAll();
         userRepository.deleteAll();
@@ -71,18 +70,23 @@ public abstract class BaseIntegrationTest {
                         .andReturn();
 
         String responseBody = result.getResponse().getContentAsString();
-        // A simple way to parse the token from the JSON response
         return objectMapper.readTree(responseBody).get("token").asText();
     }
 
     protected User createTestUser(String username, String password, Role... roles) {
+        LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
+        Set<Role> roleSet = new java.util.HashSet<>(Set.of(roles));
+        AccountType accountType =
+                roleSet.contains(Role.ADMIN) ? AccountType.ADMIN : AccountType.SANDBOX;
+
         User user = new User();
         user.setUsername(username);
-        user.setEmail(username + "@test.com");
         user.setPassword(passwordEncoder.encode(password));
-        user.setFirstName("Test");
-        user.setLastName("User");
-        user.setRoles(new java.util.HashSet<>(Set.of(roles)));
+        user.setAccountType(accountType);
+        user.setCreatedAt(now);
+        user.setLastActiveAt(now);
+        user.setExpiresAt(accountType == AccountType.SANDBOX ? now.plusDays(14) : null);
+        user.setRoles(roleSet);
         return userRepository.save(user);
     }
 }

@@ -8,4 +8,6 @@ public interface AuthService {
     void registerUser(SignUpRequestDTO signUpRequest);
 
     JwtAuthenticationResponseDTO loginUser(LoginRequestDTO loginRequest);
+
+    JwtAuthenticationResponseDTO createDemoSession();
 }

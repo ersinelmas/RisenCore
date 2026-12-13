@@ -1,0 +1,14 @@
+ALTER TABLE app_users ALTER COLUMN email DROP NOT NULL;
+ALTER TABLE app_users ALTER COLUMN first_name DROP NOT NULL;
+ALTER TABLE app_users ALTER COLUMN last_name DROP NOT NULL;
+
+ALTER TABLE app_users ADD COLUMN account_type VARCHAR(20) NOT NULL DEFAULT 'SANDBOX';
+ALTER TABLE app_users ADD COLUMN created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE app_users ADD COLUMN last_active_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE app_users ADD COLUMN expires_at TIMESTAMP NULL;
+
+CREATE INDEX idx_app_users_type_expires ON app_users(account_type, expires_at);
+
+DELETE FROM health_metrics WHERE type IN ('BLOOD_PRESSURE', 'WEIGHT');
+
+DROP TABLE IF EXISTS weekly_reviews;

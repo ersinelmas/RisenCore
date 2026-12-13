@@ -1,6 +1,5 @@
 package com.risencore.risencore_api.controller;
 
-import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -71,12 +70,9 @@ class HabitControllerIT extends BaseIntegrationTest {
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(objectMapper.writeValueAsString(createDto)))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errors.name[0]", containsString("must not be blank")))
-                .andExpect(jsonPath("$.errors.frequency[0]", containsString("must not be null")))
-                .andExpect(
-                        jsonPath(
-                                "$.errors.targetCount[0]",
-                                containsString("must be greater than or equal to 1")));
+                .andExpect(jsonPath("$.validationErrors.name").isNotEmpty())
+                .andExpect(jsonPath("$.validationErrors.frequency").isNotEmpty())
+                .andExpect(jsonPath("$.validationErrors.targetCount").isNotEmpty());
     }
 
     @Test

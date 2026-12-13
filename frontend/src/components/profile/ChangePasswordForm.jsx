@@ -3,15 +3,26 @@ import toast from 'react-hot-toast';
 import userService from '../../services/userService';
 import styles from '../../pages/ProfilePage.module.css';
 import Card from '../Card';
+import { useAuth } from '../../hooks/useAuth';
 
 import { useTranslation } from 'react-i18next';
 
 function ChangePasswordForm() {
   const { t } = useTranslation();
+  const { user } = useAuth();
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmationPassword, setConfirmationPassword] = useState('');
   const [loading, setLoading] = useState(false);
+
+  if (user?.accountType === 'DEMO') {
+    return (
+      <Card>
+        <h2>{t("profile.changePassword")}</h2>
+        <p className={styles.noticeText}>{t("profile.demoPasswordNotice")}</p>
+      </Card>
+    );
+  }
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -32,7 +43,7 @@ function ChangePasswordForm() {
       setNewPassword('');
       setConfirmationPassword('');
     } catch (error) {
-      const errorMessage = error.response?.data || t("profile.passwordChangeFailed");
+      const errorMessage = error.response?.data?.message || error.response?.data || t("profile.passwordChangeFailed");
       toast.error(errorMessage, { id: toastId });
       console.error("Password change failed:", error);
     } finally {
@@ -57,7 +68,7 @@ function ChangePasswordForm() {
           <input
             type="password" id="newPassword" value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            required minLength={6} className={styles.input}
+            required minLength={8} maxLength={64} className={styles.input}
           />
         </div>
         <div className={styles.inputGroup}>

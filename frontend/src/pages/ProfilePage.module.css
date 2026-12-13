@@ -100,3 +100,54 @@
 .tabContent {
   /* Content of the active tab will be displayed here */
 }
+
+.sectionStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.dangerCard {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.dangerTitle {
+  margin-top: 0;
+  color: #dc2626;
+}
+
+.dangerButton {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #dc2626;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.dangerButton:hover {
+  background-color: #b91c1c;
+}
+
+.dangerButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.noticeText {
+  margin: 0.5rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
