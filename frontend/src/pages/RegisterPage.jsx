@@ -76,7 +76,7 @@ function RegisterPage() {
           </div>
 
           <div className={styles.formActions}>
-            <button type="submit" disabled={loading} className={styles.button}>
+            <button type="submit" disabled={loading} className={styles.primarySubmit}>
               {loading ? t("auth.creatingAccount") : t("auth.createAccount")}
             </button>
           </div>

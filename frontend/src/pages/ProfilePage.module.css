@@ -119,9 +119,14 @@
   border-color: rgba(239, 68, 68, 0.35);
 }
 
+.sectionHeading {
+  margin-top: 0;
+  color: var(--color-text-primary);
+}
+
 .dangerTitle {
   margin-top: 0;
-  color: #dc2626;
+  color: var(--color-error);
 }
 
 .dangerButton {
@@ -129,15 +134,15 @@
   padding: 0.75rem 1.5rem;
   border: none;
   border-radius: 6px;
-  background-color: #dc2626;
+  background-color: var(--color-error);
   color: white;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color var(--transition-fast);
 }
 
 .dangerButton:hover {
-  background-color: #b91c1c;
+  background-color: var(--color-danger-hover);
 }
 
 .dangerButton:disabled {

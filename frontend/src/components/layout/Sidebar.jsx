@@ -4,7 +4,7 @@ import toast from "react-hot-toast";
 import styles from "./MainLayout.module.css";
 import { FiLogOut } from "react-icons/fi";
 import { NAV_LINKS, ADMIN_LINK } from "./navLinks";
-import logo from "../../assets/logo.png";
+import BrandLogo from "../common/BrandLogo";
 import Modal from "../common/Modal";
 import { useModal } from "../../hooks/useModal";
 import modalStyles from "../common/Modal.module.css";
@@ -12,7 +12,7 @@ import LanguageSwitcher from "../common/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 
 function Sidebar() {
-  const { logout, isAdmin } = useAuth();
+  const { user, logout, isAdmin } = useAuth();
   const { t } = useTranslation();
   const {
     isOpen: isLogoutModalOpen,
@@ -30,7 +30,7 @@ function Sidebar() {
     <>
       <aside className={styles.sidebar}>
         <Link to="/" className={styles.logoContainer}>
-          <img src={logo} alt="RisenCore Logo" className={styles.logoImage} />
+          <BrandLogo size={36} className={styles.logoImage} />
           <span className={styles.logoText}>RisenCore</span>
         </Link>
 
@@ -66,6 +66,14 @@ function Sidebar() {
         </nav>
 
         <div className={styles.sidebarFooter}>
+          {user && (
+            <div className={styles.userPill}>
+              <span className={styles.userPillName}>{user.username}</span>
+              <span className={styles.userPillBadge}>
+                {user.accountType || "SANDBOX"}
+              </span>
+            </div>
+          )}
           <LanguageSwitcher />
           <button onClick={openLogoutModal} className={styles.logoutButton}>
             <FiLogOut className={styles.icon} /> <span>{t("sidebar.logout")}</span>

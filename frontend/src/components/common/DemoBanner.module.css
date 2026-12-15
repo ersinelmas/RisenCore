@@ -3,19 +3,43 @@
   max-width: 1200px;
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.65rem 1rem;
+  gap: 0.6rem;
+  padding: 0.45rem 0.85rem;
   margin-bottom: var(--space-4);
   border-radius: var(--radius-md);
-  background-color: rgba(79, 70, 229, 0.08);
-  border: 1px solid rgba(79, 70, 229, 0.25);
+  background-color: var(--color-accent-soft);
+  border: 1px solid rgba(79, 70, 229, 0.22);
   color: var(--color-text-primary);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
 }
 
 .icon {
   color: var(--color-accent);
   flex-shrink: 0;
-  font-size: 1.05rem;
+  font-size: 1rem;
+}
+
+.text {
+  flex: 1;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.closeButton:hover {
+  background-color: rgba(79, 70, 229, 0.14);
+  color: var(--color-text-primary);
 }

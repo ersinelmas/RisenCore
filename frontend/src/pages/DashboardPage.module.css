@@ -1,7 +1,7 @@
 .gridContainer {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-5);
 }
 
 .cardTitle {
@@ -72,6 +72,7 @@
 .balanceDisplay {
   font-size: 2.25rem;
   font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-primary);
   text-align: center;
   padding: var(--space-4) 0;
@@ -80,6 +81,7 @@
 .balanceSubtitle {
   text-align: center;
   font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
   margin: 0;
   padding-bottom: var(--space-4);
@@ -91,34 +93,47 @@
   background: linear-gradient(135deg, var(--color-accent), #6366f1);
   color: #ffffff;
   grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.highlightContent {
+  flex: 1 1 320px;
 }
 
 .highlightCard .cardTitle {
   color: #ffffff;
+  margin-bottom: var(--space-1);
 }
 
 .cardDescription {
-  margin: -1rem 0 var(--space-5) 0;
-  font-size: var(--font-size-base);
+  margin: 0;
+  font-size: var(--font-size-sm);
   color: #e0e7ff;
-  opacity: 0.9;
+  line-height: 1.45;
 }
 
 .highlightLink {
   display: inline-block;
   background-color: #ffffff;
   color: var(--color-accent-hover);
-  padding: var(--space-3) var(--space-5);
-  border-radius: var(--radius-lg);
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-md);
   text-decoration: none;
-  font-weight: var(--font-weight-bold);
-  transition: transform 0.2s ease-in-out, background-color 0.2s;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
 }
 
 .highlightLink:hover {
-  transform: scale(1.05);
+  transform: translateY(-1px);
   text-decoration: none;
-  background-color: #f1f5f9;
+  background-color: #f8fafc;
 }
 
 /* ================== RESPONSIVE STYLES ================== */

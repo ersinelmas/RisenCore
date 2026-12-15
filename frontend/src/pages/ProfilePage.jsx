@@ -104,7 +104,7 @@ function ProfilePage() {
             <ProfileDetails />
 
             <Card>
-              <h2 className={styles.dangerTitle} style={{ color: "var(--color-text-primary)" }}>
+              <h2 className={styles.sectionHeading}>
                 {t("profile.dataPrivacyTitle")}
               </h2>
               <p className={styles.noticeText}>{t("profile.deleteAccountDescription")}</p>

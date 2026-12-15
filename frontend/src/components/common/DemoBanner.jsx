@@ -1,4 +1,5 @@
-import { FiInfo } from "react-icons/fi";
+import { useState } from "react";
+import { FiInfo, FiX } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../hooks/useAuth";
 import styles from "./DemoBanner.module.css";
@@ -6,8 +7,9 @@ import styles from "./DemoBanner.module.css";
 function DemoBanner() {
   const { user } = useAuth();
   const { t, i18n } = useTranslation();
+  const [dismissed, setDismissed] = useState(false);
 
-  if (!user || user.accountType === "ADMIN") {
+  if (!user || user.accountType === "ADMIN" || dismissed) {
     return null;
   }
 
@@ -28,11 +30,19 @@ function DemoBanner() {
   return (
     <div className={styles.banner} role="status">
       <FiInfo className={styles.icon} aria-hidden="true" />
-      <span>
+      <span className={styles.text}>
         {isDemo
           ? t("banner.demoNotice", { date: formattedExpiry || "" })
           : t("banner.sandboxNotice")}
       </span>
+      <button
+        type="button"
+        className={styles.closeButton}
+        onClick={() => setDismissed(true)}
+        aria-label={t("common.close")}
+      >
+        <FiX size={16} />
+      </button>
     </div>
   );
 }

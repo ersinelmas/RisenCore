@@ -3,58 +3,72 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  min-height: 100dvh;
   padding: 1.5rem;
-  background-color: #111827;
-}
-
-.layoutGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: 100%;
-  max-width: 900px;
-  border-radius: 0.75rem;
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  overflow: hidden;
-}
-
-.bannerCard {
-  padding: 2rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: var(--color-bg-card);
-}
-
-.bannerImage {
-  width: 100%;
-  height: auto;
-  max-width: 400px;
+  background-color: #0f172a;
+  background-image: radial-gradient(
+    ellipse 80% 50% at 50% -10%,
+    rgba(79, 70, 229, 0.28),
+    transparent
+  );
 }
 
 .formCard {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem;
+  width: 100%;
+  max-width: 420px;
+  padding: 1.75rem;
+  border-radius: 14px;
   background-color: var(--color-bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.45);
 }
 
-/* Responsive styles for mobile */
-@media (max-width: 992px) {
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.brandName {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+}
+
+.langToggle {
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.langToggle:hover {
+  background-color: var(--color-accent-soft, rgba(79, 70, 229, 0.09));
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+@media (max-width: 480px) {
   .authContainer {
-    justify-content: flex-start;
-    padding: 0;
+    padding: 1rem;
   }
 
-  .layoutGrid {
-    grid-template-columns: 1fr;
-    max-width: 100%;
-    border-radius: 0;
-    box-shadow: none;
-    min-height: 100vh;
-  }
   .formCard {
-    padding: 2rem 1.5rem;
+    padding: 1.35rem;
   }
 }

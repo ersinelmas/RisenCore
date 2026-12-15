@@ -1,90 +1,51 @@
 .formWrapper {
   width: 100%;
-  max-width: 400px;
 }
 
 .title {
-  text-align: center;
-  font-size: 1.875rem;
-  font-weight: bold;
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
   color: var(--color-text-primary);
+  letter-spacing: -0.01em;
 }
 
 .subtitle {
-  text-align: center;
-  margin-top: 0.5rem;
-  margin-bottom: 2rem;
+  margin: 0.35rem 0 1.25rem;
+  font-size: 0.9rem;
   color: var(--color-text-secondary);
+  line-height: 1.4;
 }
 
-.inputGroup {
-  margin-bottom: 1.25rem;
-}
-
-.label {
-  display: block;
-  margin-bottom: 0.5rem;
-  color: var(--color-text-secondary);
-  font-weight: 500;
-  font-size: 0.875rem;
-}
-
-.input {
+.demoButton {
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  box-sizing: border-box;
-}
-
-.formActions {
-  margin-top: 1.5rem;
-}
-
-.button {
-  width: 100%;
-  padding: 0.75rem;
+  padding: 0.7rem 1rem;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background-color: var(--color-accent);
-  color: white;
-  font-weight: bold;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
-.button:hover {
+.demoButton:hover {
   background-color: var(--color-accent-hover);
 }
 
-.button:disabled {
+.demoButton:disabled {
   background-color: var(--color-accent-disabled);
   cursor: not-allowed;
-}
-
-.linkText {
-  margin-top: 1.5rem;
-  text-align: center;
-  font-size: 0.875rem;
-  color: var(--color-text-secondary);
-}
-
-.linkText a {
-  color: var(--color-link);
-  font-weight: 500;
-}
-
-.linkText a:hover {
-  text-decoration: underline;
 }
 
 .divider {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin: 1.25rem 0;
+  margin: 1rem 0;
   color: var(--color-text-secondary);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
 }
 
 .divider::before,
@@ -95,35 +56,104 @@
   background-color: var(--color-border);
 }
 
-.demoButton {
+.inputGroup {
+  margin-bottom: 0.9rem;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  font-size: 0.84rem;
+}
+
+.input {
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid var(--color-accent);
-  border-radius: 6px;
-  background-color: rgba(79, 70, 229, 0.08);
-  color: var(--color-accent);
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-bg-card);
+  color: var(--color-text-primary);
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.formActions {
+  margin-top: 1.1rem;
+}
+
+.button {
+  width: 100%;
+  padding: 0.68rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-sidebar-bg);
+  color: #ffffff;
   font-weight: 600;
+  font-size: 0.92rem;
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.15s ease;
 }
 
-.demoButton:hover {
-  background-color: var(--color-accent);
-  color: white;
+.button:hover {
+  background-color: var(--color-sidebar-hover);
 }
 
-.demoButton:disabled {
+.button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.disclaimer {
-  margin-top: 1rem;
-  padding: 0.75rem;
-  border-radius: 6px;
-  background-color: rgba(148, 163, 184, 0.12);
+.primarySubmit {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.primarySubmit:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.primarySubmit:disabled {
+  background-color: var(--color-accent-disabled);
+  cursor: not-allowed;
+}
+
+.linkText {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: 0.85rem;
   color: var(--color-text-secondary);
-  font-size: 0.78rem;
+}
+
+.linkText a {
+  color: var(--color-link);
+  font-weight: 600;
+}
+
+.linkText a:hover {
+  text-decoration: underline;
+}
+
+.disclaimer {
+  margin: 0.9rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
   line-height: 1.45;
   text-align: center;
 }

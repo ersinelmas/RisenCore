@@ -88,6 +88,37 @@
   gap: var(--space-2);
 }
 
+.userPill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.userPillName {
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-medium);
+  color: #f8fafc;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userPillBadge {
+  font-size: 0.65rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background-color: rgba(99, 102, 241, 0.25);
+  color: #c7d2fe;
+  flex-shrink: 0;
+}
+
 .logoutButton {
   padding: var(--space-3) var(--space-4);
   border: none;

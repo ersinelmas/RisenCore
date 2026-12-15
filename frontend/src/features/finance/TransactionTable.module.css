@@ -33,6 +33,7 @@
 .amount {
     font-weight: var(--font-weight-semibold);
     font-family: "Consolas", "Menlo", "Courier New", monospace;
+    font-variant-numeric: tabular-nums;
     color: var(--color-text-primary);
 }
 
@@ -45,7 +46,9 @@
 }
 
 .deleteButton {
-    padding: var(--space-2);
+    width: 36px;
+    height: 36px;
+    padding: 0;
     border: none;
     background-color: transparent;
     color: var(--color-text-secondary);
@@ -54,11 +57,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.2s, color 0.2s;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .deleteButton:hover {
-    background-color: #fee2e2;
-    /* Light Red */
+    background-color: var(--color-danger-soft);
     color: var(--color-error);
 }

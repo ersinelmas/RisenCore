@@ -118,12 +118,14 @@
   background: none;
   border: none;
   cursor: pointer;
-  padding: 0.5rem;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: all var(--transition-fast);
 }
 
 .editButton {
@@ -132,21 +134,21 @@
 
 .editButton:hover {
   color: var(--color-accent);
-  background-color: #eef2ff; /* Light Indigo */
+  background-color: var(--color-accent-soft);
 }
 
 .saveButton {
   color: var(--color-success);
 }
 .saveButton:hover {
-  background-color: #dcfce7; /* Light Green */
+  background-color: var(--color-success-soft);
 }
 
 .cancelButton {
-  color: #9ca3af; /* Gray 400 */
+  color: #9ca3af;
 }
 .cancelButton:hover {
-  background-color: #f3f4f6; /* Gray 100 */
+  background-color: var(--color-bg-page);
 }
 
 .deleteButton {
@@ -155,7 +157,7 @@
 
 .deleteButton:hover {
   color: var(--color-error);
-  background-color: #fee2e2; /* Light Red */
+  background-color: var(--color-danger-soft);
 }
 
 .noTasks {

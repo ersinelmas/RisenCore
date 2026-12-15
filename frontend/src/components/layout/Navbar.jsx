@@ -4,7 +4,7 @@ import { useAuth } from "../../hooks/useAuth";
 import toast from "react-hot-toast";
 import styles from "./Navbar.module.css";
 import mainStyles from "./MainLayout.module.css";
-import logo from "../../assets/logo.png";
+import BrandLogo from "../common/BrandLogo";
 import { FiMenu, FiX, FiLogOut } from "react-icons/fi";
 import { NAV_LINKS, ADMIN_LINK } from "./navLinks";
 import Modal from "../common/Modal";
@@ -39,7 +39,7 @@ function Navbar() {
     <>
       <header className={styles.navbar}>
         <Link to="/" className={styles.logoLink}>
-          <img src={logo} alt="RisenCore Logo" className={styles.logoImage} />
+          <BrandLogo size={30} className={styles.logoImage} />
           <span className={styles.logoText}>RisenCore</span>
         </Link>
         <button
@@ -58,7 +58,7 @@ function Navbar() {
             className={styles.logoLink}
             onClick={() => setIsMenuOpen(false)}
           >
-            <img src={logo} alt="RisenCore Logo" className={styles.logoImage} />
+            <BrandLogo size={30} className={styles.logoImage} />
             <span className={styles.logoText}>RisenCore</span>
           </Link>
           <button

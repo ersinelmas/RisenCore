@@ -105,10 +105,12 @@ function DashboardPage() {
       <PageLayout title={`${getGreeting()}, ${user?.username || "User"}!`}>
         <div className={styles.gridContainer}>
           <Card className={styles.highlightCard}>
-            <h2 className={styles.cardTitle}>{t("dashboard.weeklyAIReady")}</h2>
-            <p className={styles.cardDescription}>
-              {t("dashboard.weeklyAIDescription")}
-            </p>
+            <div className={styles.highlightContent}>
+              <h2 className={styles.cardTitle}>{t("dashboard.weeklyAIReady")}</h2>
+              <p className={styles.cardDescription}>
+                {t("dashboard.weeklyAIDescription")}
+              </p>
+            </div>
             <Link to="/weekly-review" className={styles.highlightLink}>
               {t("dashboard.viewMyReview")}
             </Link>

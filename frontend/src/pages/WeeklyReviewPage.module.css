@@ -37,6 +37,7 @@
 .scoreValue {
   font-size: 2rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--color-accent);
 }
 
@@ -93,6 +94,7 @@
 .kpiMain {
   font-size: 1.65rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-primary);
 }
 
