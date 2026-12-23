@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { useTranslation } from 'react-i18next';
 import styles from './Modal.module.css';
 
 const FOCUSABLE_SELECTOR =
   'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 function Modal({ isOpen, onClose, title, children, actions }) {
+  const { t } = useTranslation();
   const modalRef = useRef(null);
   const previousActiveElementRef = useRef(null);
 
@@ -61,14 +63,22 @@ function Modal({ isOpen, onClose, title, children, actions }) {
       >
         <div className={styles.header}>
           <h2 id="modal-title" className={styles.title}>{title}</h2>
-          <button onClick={onClose} className={styles.closeButton} aria-label="Close">×</button>
+          <button
+            onClick={onClose}
+            className={styles.closeButton}
+            aria-label={t('common.close')}
+          >
+            ×
+          </button>
         </div>
         <div className={styles.content}>
           {children}
         </div>
-        <div className={styles.actions}>
-          {actions}
-        </div>
+        {actions && (
+          <div className={styles.actions}>
+            {actions}
+          </div>
+        )}
       </div>
     </div>,
     document.body // Render the modal directly into the body tag

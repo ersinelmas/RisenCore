@@ -4,36 +4,35 @@
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 1rem;
-  background-color: rgba(15, 23, 42, 0.6);
+  padding: var(--space-4);
+  background-color: rgba(19, 28, 24, 0.56);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
-  backdrop-filter: blur(2px);
 }
 
 .modal {
   background-color: var(--color-bg-card);
-  padding: 1.75rem;
-  border-radius: 0.75rem;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   width: 100%;
   max-width: 500px;
   max-height: 90dvh;
   overflow-y: auto;
   border: 1px solid var(--color-border);
-  animation: modalEnter 150ms ease-out;
+  animation: modalEnter var(--transition-fast);
 }
 
 @keyframes modalEnter {
   from {
     opacity: 0;
-    transform: scale(0.97);
+    transform: translateY(4px) scale(0.985);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -42,14 +41,14 @@
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid var(--color-border);
-  padding-bottom: 1rem;
-  margin-bottom: 1rem;
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
 .title {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
 }
 
@@ -69,41 +68,46 @@
 }
 
 .closeButton:hover {
-  background-color: var(--color-bg-page);
+  background-color: var(--color-bg-subtle);
   color: var(--color-text-primary);
 }
 
 .content {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-4);
 }
 
 .actions {
   display: flex;
   justify-content: flex-end;
-  gap: 0.75rem;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
 }
 
 .actionButton {
-  padding: 0.6rem 1.2rem;
+  padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background-color: var(--color-bg-card);
   color: var(--color-text-primary);
   cursor: pointer;
-  font-weight: 500;
-  transition: background-color var(--transition-fast);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .actionButton:hover {
-  background-color: var(--color-bg-page);
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border-strong);
 }
 
 .confirmButton {
   background-color: var(--color-error);
-  color: white;
+  color: #ffffff;
   border-color: var(--color-error);
 }
 
 .confirmButton:hover {
   background-color: var(--color-danger-hover);
+  border-color: var(--color-danger-hover);
 }

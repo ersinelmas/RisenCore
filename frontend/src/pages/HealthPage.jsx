@@ -177,7 +177,7 @@ function HealthPage() {
         headerAction={<AddButton label={t("health.logMetric")} onClick={openAddModal} />}
       >
         <div className={styles.layoutGrid}>
-          <Card>
+          <section className={styles.entriesSection}>
             <h2 className={styles.sectionTitle}>{t("health.recentEntries")}</h2>
             <div className={styles.grid}>
               {metrics.length > 0 ? (
@@ -202,7 +202,7 @@ function HealthPage() {
                       <span className={styles.metricValue}>{metric.value}</span>
                       <span className={styles.metricUnit}>{metric.unit}</span>
                     </div>
-                    {metric.notes && <p>{metric.notes}</p>}
+                    {metric.notes && <p className={styles.metricNotes}>{metric.notes}</p>}
                   </Card>
                 ))
               ) : (
@@ -216,7 +216,7 @@ function HealthPage() {
                 />
               )}
             </div>
-          </Card>
+          </section>
 
           <HealthStats
             metrics={metrics}

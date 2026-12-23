@@ -3,14 +3,14 @@
   max-width: 1200px;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.45rem 0.85rem;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
   margin-bottom: var(--space-4);
   border-radius: var(--radius-md);
   background-color: var(--color-accent-soft);
-  border: 1px solid rgba(79, 70, 229, 0.22);
+  border: 1px solid var(--color-accent-border);
   color: var(--color-text-primary);
-  font-size: 0.8125rem;
+  font-size: var(--font-size-sm);
   line-height: 1.4;
 }
 
@@ -28,8 +28,8 @@
   background: none;
   border: none;
   color: var(--color-text-secondary);
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -40,6 +40,6 @@
 }
 
 .closeButton:hover {
-  background-color: rgba(79, 70, 229, 0.14);
+  background-color: var(--color-accent-soft);
   color: var(--color-text-primary);
 }

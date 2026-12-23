@@ -17,6 +17,7 @@
   width: 250px;
   background-color: var(--color-sidebar-bg);
   color: var(--color-sidebar-text);
+  border-right: 1px solid var(--color-sidebar-border);
   padding: var(--space-5);
   display: flex;
   flex-direction: column;
@@ -36,20 +37,21 @@
 }
 
 .logoImage {
-  height: 40px;
-  width: 40px;
+  height: 36px;
+  width: 36px;
   border-radius: var(--radius-md);
 }
 
 .logoText {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: white;
-  transition: opacity 0.2s;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  transition: opacity var(--transition-fast);
 }
 
 .logoContainer:hover .logoText {
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
 .nav {
@@ -64,7 +66,9 @@
   text-decoration: none;
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
-  transition: background-color 0.2s, color 0.2s;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -72,13 +76,14 @@
 
 .navLink:hover {
   background-color: var(--color-sidebar-hover);
-  color: white;
+  color: #ffffff;
+  text-decoration: none;
 }
 
 .navLink.active {
   background-color: var(--color-accent);
-  color: white;
-  font-weight: var(--font-weight-medium);
+  color: #ffffff;
+  font-weight: var(--font-weight-semibold);
 }
 
 .sidebarFooter {
@@ -93,29 +98,29 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  padding: 0.5rem 0.75rem;
+  padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: var(--color-sidebar-surface);
+  border: 1px solid var(--color-sidebar-border);
 }
 
 .userPillName {
-  font-size: 0.8125rem;
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  color: #f8fafc;
+  color: #f4f6f5;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .userPillBadge {
-  font-size: 0.65rem;
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.04em;
-  padding: 0.15rem 0.45rem;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.03em;
+  padding: 0.125rem 0.5rem;
   border-radius: 999px;
-  background-color: rgba(99, 102, 241, 0.25);
-  color: #c7d2fe;
+  background-color: rgba(23, 105, 86, 0.32);
+  color: #cdeae0;
   flex-shrink: 0;
 }
 
@@ -127,16 +132,18 @@
   color: var(--color-sidebar-text);
   cursor: pointer;
   width: 100%;
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .logoutButton:hover {
   background-color: var(--color-sidebar-hover-strong);
-  color: white;
+  color: #ffffff;
 }
 
 .content {
@@ -149,7 +156,7 @@
 }
 
 .icon {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   flex-shrink: 0;
 }
 
@@ -162,7 +169,7 @@
     margin-left: 0;
     /* Navbar is ~56-60px tall; add extra breathing room below it so
        page headers don't sit flush against the fixed bar. */
-    padding-top: calc(60px + var(--space-5));
+    padding: calc(60px + var(--space-5)) var(--space-4) var(--space-6);
   }
 }
 
@@ -173,26 +180,26 @@
 }
 
 .aiLink {
-  background: linear-gradient(90deg, rgba(79, 70, 229, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
-  border: 1px solid rgba(124, 58, 237, 0.2);
+  background-color: rgba(23, 105, 86, 0.16);
+  border: 1px solid rgba(23, 105, 86, 0.36);
 }
 
 .aiLink:hover {
-  background: linear-gradient(90deg, rgba(79, 70, 229, 0.2) 0%, rgba(124, 58, 237, 0.2) 100%);
-  border-color: rgba(124, 58, 237, 0.4);
+  background-color: rgba(23, 105, 86, 0.26);
+  border-color: rgba(23, 105, 86, 0.54);
 }
 
 .aiLink.active {
-  background: linear-gradient(90deg, var(--color-accent) 0%, #7c3aed 100%);
+  background-color: var(--color-accent);
   border-color: transparent;
-  box-shadow: 0 4px 6px -1px rgba(124, 58, 237, 0.3);
+  color: #ffffff;
 }
 
 .aiLink .icon {
-  color: #a78bfa;
+  color: #7ad1ba;
 }
 
 .aiLink:hover .icon,
 .aiLink.active .icon {
-  color: white;
+  color: #ffffff;
 }

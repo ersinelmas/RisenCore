@@ -2,51 +2,54 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.75rem 1rem;
-  background-color: #111827;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-sidebar-bg);
+  border-bottom: 1px solid var(--color-sidebar-border);
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 900;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-sm);
 }
 
 .logoLink {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   text-decoration: none;
 }
 
 .logoImage {
-  height: 32px;
-  width: 32px;
-  border-radius: 4px;
+  height: 30px;
+  width: 30px;
+  border-radius: var(--radius-sm);
 }
 
 .logoText {
-  font-weight: bold;
-  font-size: 1.25rem;
-  color: white;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-lg);
+  letter-spacing: -0.01em;
+  color: #ffffff;
 }
 
 .hamburgerButton {
   background: none;
   border: none;
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   cursor: pointer;
-  color: white;
-  padding: 0.5rem;
-  border-radius: 6px;
+  color: #ffffff;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s;
+  transition: background-color var(--transition-fast);
 }
 
 .hamburgerButton:hover {
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: var(--color-sidebar-hover);
 }
 
 .mobileMenu {
@@ -55,14 +58,14 @@
   left: 0;
   right: 0;
   height: 100dvh;
-  background-color: #111827;
+  background-color: var(--color-sidebar-bg);
   z-index: 1000;
-  padding: 1.5rem;
+  padding: var(--space-5);
   display: flex;
   flex-direction: column;
   visibility: hidden;
   opacity: 0;
-  transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+  transition: opacity var(--transition-fast), visibility var(--transition-fast);
   box-sizing: border-box;
 }
 
@@ -76,16 +79,26 @@
   justify-content: space-between;
   align-items: center;
   flex-shrink: 0;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-6);
 }
 
 .closeButton {
   background: none;
   border: none;
-  color: white;
-  font-size: 2rem;
+  color: #ffffff;
+  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  padding: 0;
+  transition: background-color var(--transition-fast);
+}
+
+.closeButton:hover {
+  background-color: var(--color-sidebar-hover);
 }
 
 .scrollableNav {
@@ -95,6 +108,10 @@
 
 .menuFooter {
   flex-shrink: 0;
-  padding-top: 1rem;
-  border-top: 1px solid #374151;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-sidebar-border);
+}
+
+.langWrapper {
+  margin-bottom: var(--space-3);
 }

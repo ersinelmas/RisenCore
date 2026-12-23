@@ -1,33 +1,68 @@
 :root {
-  /* Color Palette - Light Mode (Default) */
-  --color-bg-page: #f1f5f9; /* Slate 100 */
-  --color-bg-card: #ffffff; /* White */
-  --color-text-primary: #1e293b; /* Slate 800 */
-  --color-text-secondary: #475569; /* Slate 600 */
-  --color-border: #e2e8f0; /* Slate 200 */
+  /* Color Palette - Mineral & Botanical Pine (Light Content) */
+  --color-bg-page: #f4f6f5;
+  --color-bg-subtle: #e9eeec;
+  --color-bg-card: #ffffff;
+  --color-border: #d7dfdc;
+  --color-border-strong: #bcc8c3;
 
-  /* Accent & Semantic Colors */
-  --color-accent: #4f46e5; /* Indigo 600 */
-  --color-accent-hover: #4338ca; /* Indigo 700 */
-  --color-accent-disabled: #a5b4fc; /* Indigo 300 */
-  --color-accent-soft: rgba(79, 70, 229, 0.09);
+  /* Ink Text */
+  --color-text-primary: #141d19;
+  --color-text-secondary: #485650;
+  --color-text-muted: #5d6c65;
 
-  --color-success: #22c55e; /* Green 500 */
-  --color-success-soft: #dcfce7;
-  --color-error: #ef4444; /* Red 500 */
-  --color-danger-soft: #fee2e2;
-  --color-danger-hover: #dc2626;
-  --color-warning-soft: rgba(245, 158, 11, 0.12);
-  --color-link: #4f46e5;
+  /* Brand & Secondary Accents */
+  --color-accent: #176956;
+  --color-accent-hover: #115243;
+  --color-accent-disabled: #8ab5aa;
+  --color-accent-soft: rgba(23, 105, 86, 0.1);
+  --color-accent-border: rgba(23, 105, 86, 0.28);
+  --color-link: #145c4b;
 
-  /* Motion */
-  --transition-fast: 150ms ease;
+  --color-highlight: #9a5b08;
+  --color-highlight-soft: rgba(154, 91, 8, 0.1);
+  --color-highlight-border: rgba(154, 91, 8, 0.28);
 
-  /* Sidebar/chrome - distinct dark palette (different from light content tokens) */
-  --color-sidebar-bg: #111827; /* Slate 900 */
-  --color-sidebar-text: #d1d5db; /* Slate 300 */
-  --color-sidebar-hover: #374151; /* Slate 700 */
-  --color-sidebar-hover-strong: #4b5563; /* Slate 600 */
+  /* Accessible Semantic Colors */
+  --color-success: #157347;
+  --color-success-soft: #e3f4ea;
+  --color-success-border: rgba(21, 115, 71, 0.3);
+
+  --color-error: #b91c1c;
+  --color-danger-hover: #991b1b;
+  --color-danger-soft: #fde8e8;
+  --color-danger-border: rgba(185, 28, 28, 0.28);
+
+  --color-warning: #9a5b08;
+  --color-warning-hover: #7c4706;
+  --color-warning-soft: #fef3dc;
+  --color-warning-border: rgba(154, 91, 8, 0.3);
+
+  /* Dark Evergreen Chrome (Sidebar, Mobile Navbar, Auth Backdrop) */
+  --color-sidebar-bg: #131c18;
+  --color-sidebar-surface: #1b2722;
+  --color-sidebar-text: #d7e0dc;
+  --color-sidebar-muted: #9aa9a2;
+  --color-sidebar-hover: #24332c;
+  --color-sidebar-hover-strong: #2e4038;
+  --color-sidebar-border: rgba(255, 255, 255, 0.09);
+
+  /* Typography Families */
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fixed rem Typography Scale (Operate Mode) */
+  --font-size-xs: 0.75rem; /* 12px floor */
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-base: 1rem; /* 16px */
+  --font-size-lg: 1.125rem; /* 18px */
+  --font-size-xl: 1.375rem; /* 22px */
+  --font-size-2xl: 1.75rem; /* 28px */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-base: 1.5;
 
   /* Spacing scale (8px base unit) */
   --space-1: 0.25rem; /* 4px */
@@ -40,23 +75,16 @@
   /* Radius scale */
   --radius-sm: 4px;
   --radius-md: 6px;
-  --radius-lg: 12px;
+  --radius-lg: 10px;
 
-  /* Shadow scale */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  /* Shadow scale (neutral offset + soft blur) */
+  --shadow-sm: 0 1px 2px rgba(19, 28, 24, 0.06);
+  --shadow-md: 0 4px 12px rgba(19, 28, 24, 0.08);
+  --shadow-lg: 0 12px 28px -6px rgba(19, 28, 24, 0.16), 0 4px 8px -2px rgba(19, 28, 24, 0.08);
 
-  /* Typography scale */
-  --font-size-sm: 0.875rem; /* 14px */
-  --font-size-base: 1rem; /* 16px */
-  --font-size-lg: 1.125rem; /* 18px */
-  --font-size-xl: 1.5rem; /* 24px */
-  --font-weight-normal: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-  --line-height-base: 1.5;
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 160ms var(--ease-out);
 
   /* Layout metrics used to align fixed overlays (e.g. toast notifications)
      with the page content column instead of the raw viewport edge. */
@@ -74,7 +102,7 @@
 }
 
 html {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
 }
 
 body {
@@ -83,6 +111,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--color-bg-page);
   color: var(--color-text-secondary);
+  line-height: var(--line-height-base);
+}
+
+::selection {
+  background-color: var(--color-accent-soft);
+  color: var(--color-text-primary);
 }
 
 *,
@@ -100,6 +134,12 @@ select {
   margin: 0;
 }
 
+input,
+textarea,
+select {
+  caret-color: var(--color-accent);
+}
+
 h1,
 h2,
 h3,
@@ -107,11 +147,17 @@ h4,
 h5,
 h6 {
   color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
   color: var(--color-link);
   text-decoration: none;
+  text-underline-offset: 0.18em;
 }
 
 a:hover {

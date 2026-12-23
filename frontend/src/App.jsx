@@ -20,7 +20,28 @@ function App() {
     <>
       <Toaster
         position="top-right"
-        toastOptions={{}}
+        toastOptions={{
+          style: {
+            background: "var(--color-bg-card)",
+            color: "var(--color-text-primary)",
+            border: "1px solid var(--color-border)",
+            borderRadius: "var(--radius-md)",
+            boxShadow: "var(--shadow-md)",
+            fontSize: "0.875rem",
+          },
+          success: {
+            iconTheme: {
+              primary: "#157347",
+              secondary: "#ffffff",
+            },
+          },
+          error: {
+            iconTheme: {
+              primary: "#b91c1c",
+              secondary: "#ffffff",
+            },
+          },
+        }}
         containerStyle={{
           top: "var(--toast-top)",
           // Align with the right edge of the page content column

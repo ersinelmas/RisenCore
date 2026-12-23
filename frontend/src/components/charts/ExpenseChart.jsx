@@ -1,22 +1,21 @@
-import React from "react";
 import ReactECharts from "echarts-for-react";
 import { useTranslation } from "react-i18next";
 
 // ECharts renders to canvas, so `var(--token)` can't be resolved here -
 // these literal values must be kept in sync with the design tokens in index.css.
 const CHART_PALETTE = [
-  "#4f46e5", // Indigo - matches --color-accent
-  "#0ea5e9", // Sky
-  "#10b981", // Emerald
-  "#eab308", // Amber
-  "#f97316", // Orange
-  "#ef4444", // Red - matches --color-error
-  "#8b5cf6", // Violet
-  "#ec4899", // Pink
+  "#176956", // Botanical Pine - matches --color-accent
+  "#2a8a7e", // Teal
+  "#b46d1e", // Ochre
+  "#b94a3c", // Terracotta
+  "#346288", // Slate Blue
+  "#5f8a57", // Sage
+  "#7c4f6b", // Plum
+  "#6b7772", // Mineral Gray
 ];
 
-const CHART_TEXT_PRIMARY = "#1e293b"; // matches --color-text-primary
-const CHART_TEXT_SECONDARY = "#64748b"; // matches --color-text-secondary
+const CHART_TEXT_PRIMARY = "#141d19"; // matches --color-text-primary
+const CHART_TEXT_SECONDARY = "#485650"; // matches --color-text-secondary
 
 function ExpenseChart({ data }) {
   const { t } = useTranslation();
@@ -50,18 +49,18 @@ function ExpenseChart({ data }) {
             rich: {
               a: {
                 color: CHART_TEXT_PRIMARY,
-                fontSize: 22,
-                fontWeight: "bold",
-                lineHeight: 30,
+                fontSize: 20,
+                fontWeight: 600,
+                lineHeight: 28,
               },
               b: {
                 color: CHART_TEXT_PRIMARY,
-                fontSize: 28,
-                fontWeight: "bold",
-                lineHeight: 40,
-                fontFamily: "'Consolas', 'Menlo', 'Courier New', monospace",
+                fontSize: 24,
+                fontWeight: 600,
+                lineHeight: 36,
+                fontFamily: "'IBM Plex Mono', monospace",
               },
-              c: { color: CHART_TEXT_SECONDARY, fontSize: 16, lineHeight: 24 },
+              c: { color: CHART_TEXT_SECONDARY, fontSize: 14, lineHeight: 22 },
             },
           },
         },
@@ -87,7 +86,7 @@ function ExpenseChart({ data }) {
             left: "right",
             top: "center",
             textStyle: {
-              color: "var(--color-text-secondary)",
+              color: CHART_TEXT_SECONDARY,
             },
           },
           series: [
@@ -107,7 +106,7 @@ function ExpenseChart({ data }) {
             left: "center",
             top: "bottom",
             textStyle: {
-              color: "var(--color-text-secondary)",
+              color: CHART_TEXT_SECONDARY,
             },
           },
           series: [

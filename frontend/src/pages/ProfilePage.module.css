@@ -1,33 +1,38 @@
 .inputGroup {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-4);
 }
 
 .label {
   display: block;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-2);
   color: var(--color-text-secondary);
-  font-weight: 500;
-  font-size: 0.875rem;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
 }
 
 .input {
   width: 100%;
-  padding: 0.75rem;
+  padding: var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
   box-sizing: border-box;
+  transition: border-color var(--transition-fast);
 }
 
 .button {
   display: inline-block;
-  padding: 0.75rem 1.5rem;
+  padding: var(--space-3) var(--space-5);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background-color: var(--color-accent);
-  color: white;
-  font-weight: 600;
+  color: #ffffff;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color var(--transition-fast);
 }
 
 .button:hover {
@@ -42,59 +47,69 @@
 .profileHeader {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
   background-color: var(--color-bg-card);
-  padding: 1.5rem;
-  border-radius: 0.75rem;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
 }
 
 .avatar {
-  width: 80px;
-  height: 80px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   background-color: var(--color-accent);
-  color: white;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.5rem;
-  font-weight: bold;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  flex-shrink: 0;
 }
 
 .userInfo h2 {
-  margin: 0 0 0.25rem 0;
-  font-size: 1.5rem;
+  margin: 0 0 var(--space-1) 0;
+  font-size: var(--font-size-xl);
   color: var(--color-text-primary);
 }
 
 .userInfo p {
   margin: 0;
+  font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
 }
 
 .tabs {
   display: flex;
   border-bottom: 1px solid var(--color-border);
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-5);
+  gap: var(--space-2);
 }
 
 .tabButton {
-  padding: 0.75rem 1.5rem;
+  padding: var(--space-3) var(--space-4);
   border: none;
   background-color: transparent;
   cursor: pointer;
-  font-size: 1rem;
-  font-weight: 500;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.tabButton:hover {
+  color: var(--color-text-primary);
 }
 
 .tabButton.active {
   color: var(--color-accent);
   border-bottom-color: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
 }
 
 .tabContent {
@@ -104,23 +119,24 @@
 .sectionStack {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--space-5);
 }
 
 .actionRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--space-3);
   align-items: center;
-  margin-top: 1rem;
+  margin-top: var(--space-4);
 }
 
 .dangerCard {
-  border-color: rgba(239, 68, 68, 0.35);
+  border-color: var(--color-danger-border);
 }
 
 .sectionHeading {
   margin-top: 0;
+  font-size: var(--font-size-lg);
   color: var(--color-text-primary);
 }
 
@@ -131,12 +147,13 @@
 
 .dangerButton {
   display: inline-block;
-  padding: 0.75rem 1.5rem;
+  padding: var(--space-3) var(--space-5);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background-color: var(--color-error);
-  color: white;
-  font-weight: 600;
+  color: #ffffff;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
   transition: background-color var(--transition-fast);
 }
@@ -151,8 +168,8 @@
 }
 
 .noticeText {
-  margin: 0.5rem 0 0;
+  margin: var(--space-2) 0 0;
   color: var(--color-text-secondary);
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
   line-height: 1.5;
 }

@@ -83,14 +83,20 @@ function ProfilePage() {
         </div>
       </div>
 
-      <div className={styles.tabs}>
+      <div className={styles.tabs} role="tablist">
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "details"}
           className={`${styles.tabButton} ${activeTab === "details" ? styles.active : ""}`}
           onClick={() => setActiveTab("details")}
         >
           {t("profile.profileDetails")}
         </button>
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "password"}
           className={`${styles.tabButton} ${activeTab === "password" ? styles.active : ""}`}
           onClick={() => setActiveTab("password")}
         >

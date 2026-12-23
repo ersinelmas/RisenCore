@@ -25,7 +25,7 @@ const getWeekDays = () => {
 const formatDate = (date) => date.toISOString().split("T")[0];
 
 function HabitItem({ habit, onUpdate, onDelete }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const weekDays = useMemo(() => getWeekDays(), []);
   const completionSet = useMemo(
     () => new Set(habit.completionDates),
@@ -150,7 +150,7 @@ function HabitItem({ habit, onUpdate, onDelete }) {
               return (
                 <div key={day.toISOString()} className={styles.day}>
                   <span className={styles.dayLabel}>
-                    {day.toLocaleDateString("en-US", { weekday: "short" })}
+                    {day.toLocaleDateString(i18n.language, { weekday: "short" })}
                   </span>
                   <span className={styles.dayNumber}>{day.getDate()}</span>
                   <button
@@ -159,7 +159,7 @@ function HabitItem({ habit, onUpdate, onDelete }) {
                       }`}
                     onClick={() => handleToggle(day)}
                     aria-pressed={isCompleted}
-                    aria-label={`${habit.name} - ${day.toLocaleDateString("en-US", { weekday: "long" })}`}
+                    aria-label={`${habit.name} - ${day.toLocaleDateString(i18n.language, { weekday: "long" })}`}
                   />
                 </div>
               );
@@ -170,6 +170,8 @@ function HabitItem({ habit, onUpdate, onDelete }) {
         {isDaily && (
           <div className={styles.dailyView}>
             <button
+              type="button"
+              aria-pressed={completedCount > 0}
               className={`${styles.dailyButton} ${completedCount > 0 ? styles.completed : ""
                 }`}
               onClick={() => handleToggle(new Date())}

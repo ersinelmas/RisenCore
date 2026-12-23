@@ -23,10 +23,12 @@
   border-radius: var(--radius-md);
   width: 100%;
   box-sizing: border-box;
-  background-color: var(--color-bg-page);
+  background-color: var(--color-bg-card);
+  color: var(--color-text-primary);
   font-family: inherit;
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-sm);
   cursor: pointer;
+  transition: border-color var(--transition-fast);
 }
 
 .formActions {
@@ -39,11 +41,18 @@
   border: none;
   border-radius: var(--radius-md);
   background-color: var(--color-accent);
-  color: white;
-  font-weight: var(--font-weight-bold);
+  color: #ffffff;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.button:hover {
+  background-color: var(--color-accent-hover);
 }
 
 .button:disabled {
   background-color: var(--color-accent-disabled);
+  cursor: not-allowed;
 }

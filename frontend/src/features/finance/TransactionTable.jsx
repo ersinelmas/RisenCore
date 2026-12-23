@@ -43,9 +43,9 @@ function TransactionTable({ transactions, loading, onTransactionDeleted }) {
     return (
         <>
             <Card>
-                <h2>{t("finance.recentTransactions")}</h2>
+                <h2 className={styles.tableTitle}>{t("finance.recentTransactions")}</h2>
                 {loading ? (
-                    <p style={{ textAlign: "center", padding: "2rem" }}>
+                    <p className={styles.loadingText}>
                         {t("common.loading")}
                     </p>
                 ) : (
@@ -57,7 +57,7 @@ function TransactionTable({ transactions, loading, onTransactionDeleted }) {
                                     <th>{t("finance.description")}</th>
                                     <th>{t("finance.category")}</th>
                                     <th>{t("finance.type")}</th>
-                                    <th>{t("finance.amount")}</th>
+                                    <th className={styles.amountHeader}>{t("finance.amount")}</th>
                                     <th>{t("admin.actions")}</th>
                                 </tr>
                             </thead>
@@ -90,7 +90,7 @@ function TransactionTable({ transactions, loading, onTransactionDeleted }) {
                                     <tr>
                                         <td
                                             colSpan="6"
-                                            style={{ textAlign: "center", padding: "2rem" }}
+                                            className={styles.emptyCell}
                                         >
                                             {t("finance.noTransactions")}
                                         </td>

@@ -1,30 +1,32 @@
 .summaryContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 .summaryContainer h2 {
-    margin-top: 0;
-    margin-bottom: 0.5rem;
-    color: var(--color-text-secondary);
-    font-size: 0.875rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+  margin-top: 0;
+  margin-bottom: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .amount {
-    font-weight: 600;
-    font-size: 1.5rem;
-    font-family: "Consolas", "Menlo", "Courier New", monospace;
-    color: var(--color-text-primary);
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xl);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
 }
 
 .income {
-    color: var(--color-success);
+  color: var(--color-success);
 }
 
 .expense {
-    color: var(--color-error);
+  color: var(--color-error);
 }

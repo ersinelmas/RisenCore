@@ -1,8 +1,4 @@
-import { useId } from "react";
-
 function BrandLogo({ size = 36, className = "" }) {
-  const gradientId = useId();
-
   return (
     <svg
       width={size}
@@ -13,20 +9,7 @@ function BrandLogo({ size = 36, className = "" }) {
       className={className}
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient
-          id={gradientId}
-          x1="2"
-          y1="2"
-          x2="30"
-          y2="30"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#4F46E5" />
-          <stop offset="100%" stopColor="#6366F1" />
-        </linearGradient>
-      </defs>
-      <rect width="32" height="32" rx="8" fill={`url(#${gradientId})`} />
+      <rect width="32" height="32" rx="8" fill="#176956" />
       <path
         d="M8.5 21.5L16 14L23.5 21.5"
         stroke="#FFFFFF"
@@ -36,7 +19,7 @@ function BrandLogo({ size = 36, className = "" }) {
       />
       <path
         d="M11.5 13.5L16 9L20.5 13.5"
-        stroke="#C7D2FE"
+        stroke="#B9DDD1"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"

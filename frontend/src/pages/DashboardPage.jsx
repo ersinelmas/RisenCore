@@ -117,12 +117,15 @@ function DashboardPage() {
           </Card>
 
           {/* Card 1: Today's Tasks */}
-          <Card>
+          <Card className={styles.sectionCard}>
             <h2 className={styles.cardTitle}>{t("dashboard.todaysFocusTasks")}</h2>
             {tasks.length > 0 ? (
               <ul className={styles.quickTaskList}>
                 {tasks.map((task) => (
-                  <li key={task.id}>{task.description}</li>
+                  <li key={task.id} className={styles.quickTaskItem}>
+                    <span className={styles.itemDot} aria-hidden="true" />
+                    <span>{task.description}</span>
+                  </li>
                 ))}
               </ul>
             ) : (
@@ -139,7 +142,7 @@ function DashboardPage() {
           </Card>
 
           {/* Card 2: Today's Habits */}
-          <Card>
+          <Card className={styles.sectionCard}>
             <h2 className={styles.cardTitle}>{t("dashboard.habitsToComplete")}</h2>
             {habits.filter((h) => !h.completedToday).length > 0 ? (
               <ul className={styles.quickTaskList}>
@@ -147,7 +150,10 @@ function DashboardPage() {
                   .filter((h) => !h.completedToday)
                   .slice(0, 3) // Show max 3 habits
                   .map((habit) => (
-                    <li key={habit.id}>{habit.name}</li>
+                    <li key={habit.id} className={styles.quickTaskItem}>
+                      <span className={styles.itemDot} aria-hidden="true" />
+                      <span>{habit.name}</span>
+                    </li>
                   ))}
               </ul>
             ) : (
@@ -164,20 +170,25 @@ function DashboardPage() {
           </Card>
 
           {/* Card 3: Quick Balance */}
-          <Card>
+          <Card className={styles.balanceCard}>
             <h2 className={styles.cardTitle}>{t("dashboard.currentBalance")}</h2>
             <div className={styles.balanceDisplay}>
               ${financialSummary.balance.toFixed(2)}
             </div>
-            <p className={styles.balanceSubtitle}>
-              <span className={styles.income}>
-                ${financialSummary.income.toFixed(2)} {t("dashboard.income")}
-              </span>
-              {" - "}
-              <span className={styles.expense}>
-                ${financialSummary.expense.toFixed(2)} {t("dashboard.expense")}
-              </span>
-            </p>
+            <div className={styles.balanceBreakdown}>
+              <div className={styles.breakdownRow}>
+                <span className={styles.breakdownLabel}>{t("dashboard.income")}</span>
+                <span className={`${styles.breakdownValue} ${styles.income}`}>
+                  ${financialSummary.income.toFixed(2)}
+                </span>
+              </div>
+              <div className={styles.breakdownRow}>
+                <span className={styles.breakdownLabel}>{t("dashboard.expense")}</span>
+                <span className={`${styles.breakdownValue} ${styles.expense}`}>
+                  ${financialSummary.expense.toFixed(2)}
+                </span>
+              </div>
+            </div>
             <Link to="/finance" className={styles.viewAllLink}>
               {t("dashboard.viewFinancialDetails")}
             </Link>

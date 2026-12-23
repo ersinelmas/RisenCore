@@ -1,17 +1,18 @@
 .addButton {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-2) var(--space-4);
+  min-height: 40px;
   border: none;
   border-radius: var(--radius-md);
   background-color: var(--color-accent);
   color: #ffffff;
   font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-sm);
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.2s;
+  transition: background-color var(--transition-fast);
 }
 
 .addButton:hover {

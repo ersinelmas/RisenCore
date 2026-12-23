@@ -1,48 +1,46 @@
 .title {
   margin-top: 0;
-  margin-bottom: 1.5rem;
-  font-size: 1.25rem;
-  font-weight: 600;
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
 }
 
 .infoGrid {
   display: grid;
   grid-template-columns: 150px 1fr;
-  gap: 1rem 1.5rem;
+  gap: var(--space-3) var(--space-5);
   align-items: center;
+  font-size: var(--font-size-sm);
 }
 
 .infoLabel {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
 }
 
 .infoValue {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   color: var(--color-text-primary);
   word-break: break-all;
 }
 
 .roleBadge {
   display: inline-block;
-  padding: 0.25rem 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 600;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
   border-radius: 9999px;
-  margin-right: 0.5rem;
+  margin-right: var(--space-2);
   text-transform: capitalize;
 }
 
 .roleUser {
-  background-color: #e0e7ff;
-  /* Indigo 100 */
-  color: var(--color-accent-hover);
-  /* Indigo 700 */
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
 }
 
 .roleAdmin {
-  background-color: #fee2e2;
-  /* Red 100 */
-  color: #b91c1c;
-  /* Red 700 */
+  background-color: var(--color-danger-soft);
+  color: var(--color-error);
 }

@@ -107,7 +107,7 @@ function Navbar() {
         </div>
 
         <div className={styles.menuFooter}>
-          <div style={{ marginBottom: '1rem' }}>
+          <div className={styles.langWrapper}>
             <LanguageSwitcher />
           </div>
           <button

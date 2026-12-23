@@ -1,27 +1,23 @@
 .gridContainer {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(12, 1fr);
   gap: var(--space-5);
+  align-items: stretch;
+}
+
+.sectionCard,
+.balanceCard {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
 }
 
 .cardTitle {
   margin-top: 0;
-  margin-bottom: var(--space-5);
-  font-size: 1.25rem;
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
-}
-
-.summaryItem {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: var(--space-3);
-  font-size: var(--font-size-base);
-}
-
-.amount {
-  font-family: "Consolas", "Menlo", "Courier New", monospace;
-  font-weight: var(--font-weight-semibold);
 }
 
 .income {
@@ -32,26 +28,46 @@
   color: var(--color-error);
 }
 
-.divider {
-  margin: var(--space-4) 0;
-  border: none;
-  border-top: 1px solid var(--color-border);
-}
-
 .quickTaskList {
-  list-style: disc;
-  padding-left: var(--space-5);
-  margin-bottom: var(--space-4);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-4);
+  display: flex;
+  flex-direction: column;
 }
 
-.quickTaskList li {
-  margin-bottom: var(--space-2);
-  color: var(--color-text-secondary);
+.quickTaskItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  line-height: 1.4;
+}
+
+.quickTaskItem:first-child {
+  padding-top: 0;
+}
+
+.quickTaskItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.itemDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
 }
 
 .viewAllLink {
   display: inline-block;
-  margin-top: var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-3);
   font-weight: var(--font-weight-semibold);
   color: var(--color-link);
   text-decoration: none;
@@ -62,35 +78,46 @@
   text-decoration: underline;
 }
 
-.noItemsText {
-  color: var(--color-text-secondary);
-  font-style: italic;
-  padding: var(--space-4) 0;
-  text-align: center;
-}
-
 .balanceDisplay {
-  font-size: 2.25rem;
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
   font-variant-numeric: tabular-nums;
   color: var(--color-text-primary);
-  text-align: center;
-  padding: var(--space-4) 0;
+  margin-bottom: var(--space-4);
 }
 
-.balanceSubtitle {
-  text-align: center;
+.balanceBreakdown {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  margin-bottom: var(--space-4);
+}
+
+.breakdownRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-size: var(--font-size-sm);
-  font-variant-numeric: tabular-nums;
+}
+
+.breakdownLabel {
   color: var(--color-text-secondary);
-  margin: 0;
-  padding-bottom: var(--space-4);
+}
+
+.breakdownValue {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ================ HIGHLIGHT CARD STYLES ================ */
 
 .highlightCard {
-  background: linear-gradient(135deg, var(--color-accent), #6366f1);
+  background-color: var(--color-sidebar-bg);
+  border-color: var(--color-sidebar-bg);
   color: #ffffff;
   grid-column: 1 / -1;
   display: flex;
@@ -112,52 +139,42 @@
 .cardDescription {
   margin: 0;
   font-size: var(--font-size-sm);
-  color: #e0e7ff;
-  line-height: 1.45;
+  color: var(--color-sidebar-text);
+  line-height: 1.5;
+  max-width: 65ch;
 }
 
 .highlightLink {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   background-color: #ffffff;
-  color: var(--color-accent-hover);
-  padding: 0.65rem 1.25rem;
+  color: var(--color-sidebar-bg);
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
   text-decoration: none;
   font-weight: var(--font-weight-semibold);
   font-size: var(--font-size-sm);
   white-space: nowrap;
   flex-shrink: 0;
-  transition: transform var(--transition-fast), background-color var(--transition-fast);
+  transition: background-color var(--transition-fast);
 }
 
 .highlightLink:hover {
-  transform: translateY(-1px);
   text-decoration: none;
-  background-color: #f8fafc;
+  background-color: var(--color-bg-subtle);
 }
 
 /* ================== RESPONSIVE STYLES ================== */
 
+@media (max-width: 900px) {
+  .sectionCard,
+  .balanceCard {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 768px) {
   .gridContainer {
-    grid-template-columns: 1fr;
-  }
-
-  .summaryItem {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
-  }
-
-  .cardTitle {
-    font-size: 1.125rem;
-  }
-
-  .amount {
-    font-size: 1.5rem;
-  }
-
-  .balanceDisplay {
-    font-size: 2rem;
+    gap: var(--space-4);
   }
 }

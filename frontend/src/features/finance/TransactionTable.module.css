@@ -1,66 +1,88 @@
+.tableTitle {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.loadingText,
+.emptyCell {
+  text-align: center;
+  padding: var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
 .tableContainer {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .transactionTable {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 600px;
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
 }
 
 .transactionTable th,
 .transactionTable td {
-    border-bottom: 1px solid var(--color-border);
-    padding: var(--space-4);
-    text-align: left;
-    font-size: var(--font-size-sm);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
 }
 
 .transactionTable th {
-    background-color: var(--color-bg-page);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text-primary);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+  background-color: var(--color-bg-subtle);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .transactionTable tbody tr:hover {
-    background-color: var(--color-bg-page);
+  background-color: var(--color-bg-page);
+}
+
+.transactionTable th.amountHeader,
+.transactionTable td.amount {
+  text-align: right;
 }
 
 .amount {
-    font-weight: var(--font-weight-semibold);
-    font-family: "Consolas", "Menlo", "Courier New", monospace;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
 }
 
 .income {
-    color: var(--color-success);
+  color: var(--color-success);
 }
 
 .expense {
-    color: var(--color-error);
+  color: var(--color-error);
 }
 
 .deleteButton {
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border: none;
-    background-color: transparent;
-    color: var(--color-text-secondary);
-    cursor: pointer;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color var(--transition-fast), color var(--transition-fast);
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .deleteButton:hover {
-    background-color: var(--color-danger-soft);
-    color: var(--color-error);
+  background-color: var(--color-danger-soft);
+  color: var(--color-error);
 }

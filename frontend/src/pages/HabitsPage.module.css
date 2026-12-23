@@ -13,13 +13,13 @@
 
 .sectionTitle {
   margin-top: 0;
-  margin-bottom: 1.5rem;
-  font-size: 1.25rem;
-  font-weight: 600;
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
 }
 
 .habitListContainer {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
 }

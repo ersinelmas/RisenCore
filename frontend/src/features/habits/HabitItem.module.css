@@ -1,32 +1,45 @@
 .habitItem {
-  padding: 1.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background-color: var(--color-bg-card);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
 }
+
+.habitItem:first-child {
+  padding-top: 0;
+}
+
+.habitItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
 .habitHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
 }
+
 .habitName {
-  font-size: 1.25rem;
-  font-weight: 600;
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
 }
+
 .habitMeta {
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
-  margin-top: 0.25rem;
+  margin: var(--space-1) 0 0;
 }
+
 .weekView {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   text-align: center;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 @media (max-width: 480px) {
@@ -34,75 +47,95 @@
     justify-content: center;
   }
 }
+
 .day {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
+
 .dayLabel {
-  font-size: 0.75rem;
-  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
 }
+
 .dayNumber {
-  font-size: 1rem;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-primary);
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--space-1);
 }
+
 .dayCheckbox {
   width: 36px;
   height: 36px;
   padding: 0;
-  border-radius: 6px;
-  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-border-strong);
   background-color: var(--color-bg-card);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
+
+.dayCheckbox:hover {
+  border-color: var(--color-accent);
+}
+
 .dayCheckbox.completed {
   background-color: var(--color-success);
   border-color: var(--color-success);
 }
+
 .deleteButton {
   background: none;
   border: none;
-  color: var(--color-text-secondary); /* Less aggressive color */
+  color: var(--color-text-secondary);
   cursor: pointer;
-  padding: 0.5rem;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.2s, background-color 0.2s;
+  flex-shrink: 0;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
 }
+
 .deleteButton:hover {
   color: var(--color-error);
-  background-color: #fee2e2; /* Light Red */
+  background-color: var(--color-danger-soft);
 }
 
 /* Styles for the DAILY habit view */
 .dailyView {
-  margin-top: 1rem;
+  margin-top: var(--space-2);
 }
+
 .dailyButton {
   width: 100%;
-  padding: 0.75rem;
-  font-size: 1rem;
-  font-weight: 500;
-  border: 2px solid var(--color-border);
-  border-radius: 6px;
+  padding: var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
   background-color: var(--color-bg-card);
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
 }
+
 .dailyButton:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
+  background-color: var(--color-accent-soft);
 }
+
 .dailyButton.completed {
   background-color: var(--color-success);
   border-color: var(--color-success);
-  color: white;
-  font-weight: bold;
+  color: #ffffff;
+  font-weight: var(--font-weight-semibold);
 }
