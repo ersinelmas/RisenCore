@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import toast from "react-hot-toast";
+import { showErrorToast } from "../utils/apiError";
 import { useTranslation } from "react-i18next";
 import taskService from "../services/taskService";
 
@@ -19,7 +20,7 @@ export function useTasks() {
       const response = await taskService.getAllTasks();
       setTasks(response.data);
     } catch (error) {
-      toast.error(t("tasks.loadError"));
+      showErrorToast(error, t("tasks.loadError"));
       setError(t("tasks.loadError"));
       console.error("Failed to fetch tasks:", error);
     } finally {
@@ -47,7 +48,7 @@ export function useTasks() {
           onSuccessCallback();
         }
       } catch (err) {
-        toast.error(t("tasks.createError"), { id: toastId });
+        showErrorToast(err, t("tasks.createError"), toastId);
         console.error("Error creating task:", err);
       } finally {
         setIsCreating(false);
@@ -68,7 +69,7 @@ export function useTasks() {
         completed: !taskToToggle.completed,
       });
     } catch (err) {
-      toast.error(t("tasks.updateError"));
+      showErrorToast(err, t("tasks.updateError"));
       console.error("Error updating task completion:", err);
       setTasks((currentTasks) =>
         currentTasks.map((t) =>
@@ -91,7 +92,7 @@ export function useTasks() {
         await taskService.deleteTask(taskToDelete.id);
         toast.success(t("tasks.deleted"), { id: toastId });
       } catch (err) {
-        toast.error(t("tasks.deleteError"), { id: toastId });
+        showErrorToast(err, t("tasks.deleteError"), toastId);
         console.error("Error deleting task:", err);
         await fetchTasks();
       }
@@ -121,7 +122,7 @@ export function useTasks() {
         });
         toast.success(t("tasks.updated"), { id: toastId });
       } catch (err) {
-        toast.error(t("tasks.saveError"), { id: toastId });
+        showErrorToast(err, t("tasks.saveError"), toastId);
         console.error("Error updating task description:", err);
         await fetchTasks();
       }

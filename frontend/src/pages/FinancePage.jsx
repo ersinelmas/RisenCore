@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
-import toast from "react-hot-toast";
 import transactionService from "../services/transactionService";
+import { showErrorToast } from "../utils/apiError";
 import styles from "./FinancePage.module.css";
 import Card from "../components/Card";
 import PageLayout from "../components/layout/PageLayout";
@@ -41,7 +41,7 @@ function FinancePage() {
         setExpenseSummary(summaryResponse.data);
       })
       .catch((err) => {
-        toast.error(t("finance.loadError"));
+        showErrorToast(err, t("finance.loadError"));
         setError(t("finance.loadError"));
         console.error("Error fetching financial data:", err);
       })

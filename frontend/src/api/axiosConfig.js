@@ -34,14 +34,17 @@ apiClient.interceptors.response.use(
     } else if (status === 403) {
       // Cross-cutting authorization failure — most call sites don't special-case this,
       // so surface it globally rather than relying on every catch block to handle it.
-      toast.error(i18n.t('common.forbidden'));
+      error.handledGlobally = true;
+      toast.error(i18n.t('common.forbidden'), { id: 'api-forbidden' });
     } else if (status === 429) {
-      toast.error(error.response?.data?.message || i18n.t('common.rateLimitExceeded'));
+      error.handledGlobally = true;
+      toast.error(i18n.t('common.rateLimitExceeded'), { id: 'api-rate-limit' });
     } else if (!error.response) {
       // No response at all: timeout (ECONNABORTED) or the server/network is unreachable.
       // Call-site catch blocks read error.response.data.message, so a plain network
       // failure would otherwise fall through to a misleading business-error message.
-      toast.error(i18n.t('common.networkError'));
+      error.handledGlobally = true;
+      toast.error(i18n.t('common.networkError'), { id: 'api-network-error' });
     }
 
     return Promise.reject(error);

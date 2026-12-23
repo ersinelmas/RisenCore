@@ -1,6 +1,7 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import LoginPage from './LoginPage';
 
 const mockLoginDemo = vi.fn().mockResolvedValue({});
@@ -32,6 +33,10 @@ vi.mock('react-hot-toast', () => ({
 }));
 
 describe('LoginPage', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+    });
+
     it('renders login form and demo CTA correctly', () => {
         render(
             <MemoryRouter>
@@ -64,5 +69,25 @@ describe('LoginPage', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'auth.tryDemo' }));
         await waitFor(() => expect(mockLoginDemo).toHaveBeenCalledTimes(1));
+    });
+
+    it('does not show a duplicate error toast when error was handled globally', async () => {
+        const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+        mockLoginDemo.mockRejectedValueOnce({
+            handledGlobally: true,
+            response: { status: 429, data: { message: 'Rate limit exceeded.' } },
+        });
+
+        render(
+            <MemoryRouter>
+                <LoginPage />
+            </MemoryRouter>
+        );
+
+        fireEvent.click(screen.getByRole('button', { name: 'auth.tryDemo' }));
+        await waitFor(() => expect(mockLoginDemo).toHaveBeenCalledTimes(1));
+        expect(toast.error).not.toHaveBeenCalled();
+
+        consoleErrorSpy.mockRestore();
     });
 });

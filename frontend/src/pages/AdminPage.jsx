@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import adminService from "../services/adminService";
 import toast from "react-hot-toast";
+import { showErrorToast } from "../utils/apiError";
 import styles from "./AdminPage.module.css";
 import PageLayout from "../components/layout/PageLayout";
 import Card from "../components/Card";
@@ -46,7 +47,7 @@ function AdminPage() {
       const response = await adminService.getAllUsers();
       setUsers(response.data);
     } catch (err) {
-      toast.error(t("admin.fetchError"));
+      showErrorToast(err, t("admin.fetchError"));
       setError(t("admin.fetchError"));
       console.error("Fetch users error:", err);
     } finally {
@@ -73,7 +74,7 @@ function AdminPage() {
       toast.success(t("admin.promotedSuccess"), { id: toastId });
       fetchUsers();
     } catch (err) {
-      toast.error(t("admin.promoteError"), { id: toastId });
+      showErrorToast(err, t("admin.promoteError"), toastId);
       console.error("Promote user error:", err);
     } finally {
       setUserToModify(null);
@@ -96,7 +97,7 @@ function AdminPage() {
       toast.success(t("admin.demotedSuccess"), { id: toastId });
       fetchUsers();
     } catch (err) {
-      toast.error(t("admin.demoteError"), { id: toastId });
+      showErrorToast(err, t("admin.demoteError"), toastId);
       console.error("Demote user error:", err);
     } finally {
       setUserToModify(null);
@@ -123,7 +124,7 @@ function AdminPage() {
       toast.success(t("admin.deletedSuccess"), { id: toastId });
       fetchUsers();
     } catch (err) {
-      toast.error(t("admin.deleteError"), { id: toastId });
+      showErrorToast(err, t("admin.deleteError"), toastId);
       console.error("Delete user error:", err);
     } finally {
       setUserToModify(null);

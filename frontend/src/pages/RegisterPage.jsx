@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import toast from "react-hot-toast";
+import { showErrorToast } from "../utils/apiError";
 import authService from "../services/authService";
 import styles from "./LoginPage.module.css";
 import AuthLayout from "../components/auth/AuthLayout";
@@ -26,7 +27,7 @@ function RegisterPage() {
     } catch (err) {
       const errorMessage =
         err.response?.data?.message || t("auth.registerFailed");
-      toast.error(errorMessage);
+      showErrorToast(err, errorMessage);
       console.error("Registration failed:", err);
     } finally {
       setLoading(false);

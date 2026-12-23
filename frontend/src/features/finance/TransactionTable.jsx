@@ -1,6 +1,7 @@
 import { useState, useCallback } from "react";
 import { FiTrash2 } from "react-icons/fi";
 import toast from "react-hot-toast";
+import { showErrorToast } from "../../utils/apiError";
 import transactionService from "../../services/transactionService";
 import styles from "./TransactionTable.module.css";
 import Card from "../../components/Card";
@@ -33,7 +34,7 @@ function TransactionTable({ transactions, loading, onTransactionDeleted }) {
             toast.success(t("finance.transactionDeleted"), { id: toastId });
             onTransactionDeleted();
         } catch (error) {
-            toast.error(t("finance.deleteTransactionError"), { id: toastId });
+            showErrorToast(error, t("finance.deleteTransactionError"), toastId);
             console.error("Error deleting transaction:", error);
         } finally {
             setTransactionToDelete(null);

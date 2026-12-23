@@ -1,5 +1,6 @@
 import { useMemo, useCallback } from "react";
 import toast from "react-hot-toast";
+import { showErrorToast } from "../../utils/apiError";
 import habitService from "../../services/habitService";
 import styles from "./HabitItem.module.css";
 import modalStyles from "../../components/common/Modal.module.css";
@@ -98,7 +99,7 @@ function HabitItem({ habit, onUpdate, onDelete }) {
       try {
         await habitService.toggleHabitCompletion(habit.id, dateString);
       } catch (error) {
-        toast.error(t("habits.toggleError"));
+        showErrorToast(error, t("habits.toggleError"));
         onUpdate(habit.id, Array.from(originalCompletions));
         console.error("Habit toggle failed:", error);
       }
@@ -114,7 +115,7 @@ function HabitItem({ habit, onUpdate, onDelete }) {
       toast.success(t("habits.habitDeleted"), { id: toastId });
       onDelete(habit.id);
     } catch (error) {
-      toast.error(t("habits.deleteHabitError"), { id: toastId });
+      showErrorToast(error, t("habits.deleteHabitError"), toastId);
       console.error("Habit deletion failed:", error);
     }
   }, [habit.id, onDelete, closeDeleteModal, t]);

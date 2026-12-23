@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import toast from "react-hot-toast";
+import { showErrorToast } from "../utils/apiError";
 import { FiTrash2, FiAlertTriangle, FiHeart } from "react-icons/fi";
 import healthService from "../services/healthService";
 import PageLayout from "../components/layout/PageLayout";
@@ -62,7 +63,7 @@ function HealthPage() {
       setMetrics(response.data);
     } catch (error) {
       console.error("Error fetching health metrics:", error);
-      toast.error(t("health.loadError"));
+      showErrorToast(error, t("health.loadError"));
       setError(t("health.loadError"));
     } finally {
       setLoading(false);
@@ -106,9 +107,8 @@ function HealthPage() {
         notes: "",
       }));
       closeAddModal();
-      // eslint-disable-next-line no-unused-vars
     } catch (error) {
-      toast.error(t("health.addError"), { id: toastId });
+      showErrorToast(error, t("health.addError"), toastId);
     } finally {
       setIsSubmitting(false);
     }
@@ -130,7 +130,7 @@ function HealthPage() {
       fetchMetrics();
     } catch (error) {
       console.error("Error deleting health metric:", error);
-      toast.error(t("health.deleteError"), { id: toastId });
+      showErrorToast(error, t("health.deleteError"), toastId);
     } finally {
       setMetricToDelete(null);
     }

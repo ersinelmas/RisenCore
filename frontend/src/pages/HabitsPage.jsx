@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import toast from "react-hot-toast";
+import { showErrorToast } from "../utils/apiError";
 import PageLayout from "../components/layout/PageLayout";
 import Card from "../components/Card";
 import AddButton from "../components/common/AddButton";
@@ -34,7 +34,7 @@ function HabitsPage() {
       const response = await habitService.getAllHabits();
       setHabits(response.data);
     } catch (error) {
-      toast.error(t("habits.loadError"));
+      showErrorToast(error, t("habits.loadError"));
       setError(t("habits.loadError"));
       console.error("Failed to fetch habits:", error);
     } finally {

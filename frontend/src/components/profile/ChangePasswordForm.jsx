@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
+import { showErrorToast } from '../../utils/apiError';
 import userService from '../../services/userService';
 import styles from '../../pages/ProfilePage.module.css';
 import Card from '../Card';
@@ -44,7 +45,7 @@ function ChangePasswordForm() {
       setConfirmationPassword('');
     } catch (error) {
       const errorMessage = error.response?.data?.message || error.response?.data || t("profile.passwordChangeFailed");
-      toast.error(errorMessage, { id: toastId });
+      showErrorToast(error, errorMessage, toastId);
       console.error("Password change failed:", error);
     } finally {
       setLoading(false);

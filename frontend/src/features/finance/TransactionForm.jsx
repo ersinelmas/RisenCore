@@ -1,5 +1,6 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { showErrorToast } from "../../utils/apiError";
 import transactionService from "../../services/transactionService";
 import styles from "./TransactionForm.module.css";
 import { useTranslation } from "react-i18next";
@@ -52,9 +53,7 @@ function TransactionForm({ onTransactionAdded }) {
         transactionDate: new Date().toISOString().split("T")[0],
       });
     } catch (err) {
-      toast.error(err.response?.data?.message || t("finance.addTransactionError"), {
-        id: toastId,
-      });
+      showErrorToast(err, err.response?.data?.message || t("finance.addTransactionError"), toastId);
       console.error("Transaction creation failed:", err);
     } finally {
       setIsSubmitting(false);

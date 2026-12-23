@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth } from "../hooks/useAuth";
 import { useNavigate, Link } from "react-router-dom";
 import toast from "react-hot-toast";
+import { showErrorToast } from "../utils/apiError";
 import styles from "./LoginPage.module.css";
 import AuthLayout from "../components/auth/AuthLayout";
 import { useTranslation } from "react-i18next";
@@ -27,7 +28,7 @@ function LoginPage() {
       const errorMessage =
         err.response?.data?.message ||
         t("auth.loginFailed");
-      toast.error(errorMessage);
+      showErrorToast(err, errorMessage);
       console.error("Login failed:", err);
     } finally {
       setLoading(false);
@@ -43,7 +44,7 @@ function LoginPage() {
     } catch (err) {
       const errorMessage =
         err.response?.data?.message || t("auth.demoFailed");
-      toast.error(errorMessage);
+      showErrorToast(err, errorMessage);
       console.error("Demo session failed:", err);
     } finally {
       setDemoLoading(false);

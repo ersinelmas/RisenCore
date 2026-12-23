@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import { showErrorToast } from "../utils/apiError";
 import { useAuth } from "../hooks/useAuth";
 import PageLayout from "../components/layout/PageLayout";
 import ChangePasswordForm from "../components/profile/ChangePasswordForm";
@@ -48,7 +49,7 @@ function ProfilePage() {
       toast.success(t("profile.exportSuccess"));
     } catch (error) {
       console.error("Failed to export user data:", error);
-      toast.error(t("profile.exportError"));
+      showErrorToast(error, t("profile.exportError"));
     } finally {
       setExporting(false);
     }
@@ -65,7 +66,7 @@ function ProfilePage() {
       navigate("/login");
     } catch (error) {
       const msg = error.response?.data?.message || t("profile.deleteAccountError");
-      toast.error(msg, { id: toastId });
+      showErrorToast(error, msg, toastId);
     } finally {
       setDeleting(false);
     }

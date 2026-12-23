@@ -1,5 +1,6 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { showErrorToast } from "../../utils/apiError";
 import habitService from "../../services/habitService";
 import styles from "./CreateHabitForm.module.css";
 import { useTranslation } from "react-i18next";
@@ -32,9 +33,7 @@ function CreateHabitForm({ onHabitCreated }) {
       setFrequency("DAILY");
       setTargetCount(1);
     } catch (error) {
-      toast.error(error.response?.data?.message || t("habits.createHabitError"), {
-        id: toastId,
-      });
+      showErrorToast(error, error.response?.data?.message || t("habits.createHabitError"), toastId);
       console.error("Habit creation failed:", error);
     } finally {
       setIsSubmitting(false);
