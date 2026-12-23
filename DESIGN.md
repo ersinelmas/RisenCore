@@ -1,28 +1,28 @@
 ---
 name: RisenCore
-description: Zero-dependency, privacy-first personal life and productivity hub with a Mineral & Botanical Pine Operate-mode design system.
+description: Zero-dependency, privacy-first personal life and productivity hub with an Atlantic Cobalt Operate-mode design system.
 colors:
-  mineral-page: "#f4f6f5"
-  mineral-subtle: "#e9eeec"
+  ice-page: "#eef2f7"
+  slate-subtle: "#e2e8f0"
   pure-surface: "#ffffff"
-  mineral-border: "#d7dfdc"
-  mineral-border-strong: "#bcc8c3"
-  evergreen-ink: "#141d19"
-  slate-pine: "#485650"
-  muted-sage: "#5d6c65"
-  botanical-pine: "#176956"
-  botanical-pine-deep: "#115243"
-  botanical-pine-disabled: "#8ab5aa"
-  pine-link: "#145c4b"
-  burnished-amber: "#9a5b08"
-  forest-success: "#157347"
-  crimson-error: "#b91c1c"
-  crimson-error-deep: "#991b1b"
-  chrome-evergreen: "#131c18"
-  chrome-surface: "#1b2722"
-  chrome-text: "#d7e0dc"
-  chrome-hover: "#24332c"
-  chrome-hover-strong: "#2e4038"
+  slate-border: "#cbd5e1"
+  slate-border-strong: "#94a3b8"
+  ink-navy: "#0f172a"
+  slate-body: "#475569"
+  slate-muted: "#64748b"
+  atlantic-cobalt: "#1d4ed8"
+  atlantic-cobalt-deep: "#1e40af"
+  atlantic-cobalt-disabled: "#93c5fd"
+  cobalt-link: "#1d4ed8"
+  vivid-amber: "#d97706"
+  emerald-success: "#047857"
+  crimson-error: "#dc2626"
+  crimson-error-deep: "#b91c1c"
+  chrome-navy: "#0c192c"
+  chrome-surface: "#15263f"
+  chrome-text: "#cbd5e1"
+  chrome-hover: "#1b3152"
+  chrome-hover-strong: "#233f68"
 typography:
   page-title:
     fontFamily: "IBM Plex Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
@@ -69,12 +69,12 @@ spacing:
   xl: "2rem"
 components:
   button-primary:
-    backgroundColor: "{colors.botanical-pine}"
+    backgroundColor: "{colors.atlantic-cobalt}"
     textColor: "{colors.pure-surface}"
     rounded: "{rounded.md}"
     padding: "0.5rem 1rem"
   button-primary-hover:
-    backgroundColor: "{colors.botanical-pine-deep}"
+    backgroundColor: "{colors.atlantic-cobalt-deep}"
   button-danger:
     backgroundColor: "{colors.crimson-error}"
     textColor: "{colors.pure-surface}"
@@ -86,11 +86,11 @@ components:
     padding: "1.5rem"
   input:
     backgroundColor: "{colors.pure-surface}"
-    textColor: "{colors.evergreen-ink}"
+    textColor: "{colors.ink-navy}"
     rounded: "{rounded.md}"
     padding: "0.75rem"
   nav-item-active:
-    backgroundColor: "{colors.botanical-pine}"
+    backgroundColor: "{colors.atlantic-cobalt}"
     textColor: "{colors.pure-surface}"
     rounded: "{rounded.md}"
     padding: "0.75rem 1rem"
@@ -102,12 +102,12 @@ components:
 
 **Creative North Star: "The Calm Field Instrument"**
 
-RisenCore is designed as a disciplined Operate-mode productivity workspace. Instead of decorative gradients, oversized marketing flourishes, or loud chromatic cards, the interface prioritizes immediate scanability, crisp structural hierarchy, and low cognitive friction for daily tracking across tasks, habits, finance, wellness, and local weekly insights.
+RisenCore is designed as a crisp, high-contrast Operate-mode productivity workspace. Instead of decorative gradients, oversized marketing flourishes, or washed-out neutral chrome, the interface uses a confident Atlantic Cobalt accent anchored against a deep ocean-navy rail and cool ice-slate canvas for daily tracking across tasks, habits, finance, wellness, and local weekly insights.
 
-Light content surfaces sit on a cool mineral neutral canvas framed by a dark evergreen navigation rail. Color is rationed to meaning: Botanical Pine identifies primary actions and active navigation state, while semantic green, red, and amber communicate real status transitions. Numerical values use monospaced tabular figures so balances, scores, and counts align effortlessly.
+Light content surfaces sit on an ice-slate canvas (`#eef2f7`) framed by a deep navy navigation rail (`#0c192c`). Color is rationed to meaning: Atlantic Cobalt identifies primary actions and active navigation state, while emerald green, crimson red, and vivid amber communicate real status transitions. Numerical values use monospaced tabular figures so balances, scores, and counts align effortlessly.
 
 **Key Characteristics:**
-- Cool mineral ground (`#f4f6f5`) paired with crisp white cards (`#ffffff`) and dark evergreen chrome (`#131c18`).
+- Cool ice-slate ground (`#eef2f7`) paired with crisp white cards (`#ffffff`) and deep ocean-navy chrome (`#0c192c`).
 - Single UI sans family (`IBM Plex Sans`) with full Turkish `latin-ext` glyph support, paired with `IBM Plex Mono` strictly for financial amounts, scores, and metrics.
 - Flat, hairline-bordered cards with zero nested card boxes and zero decorative radial halos or purple/indigo gradients.
 - Fixed `rem` type scale with a strict `12px` (`0.75rem`) floor across all functional UI labels and badges.
@@ -115,35 +115,35 @@ Light content surfaces sit on a cool mineral neutral canvas framed by a dark eve
 
 ## Colors
 
-A restrained Mineral & Botanical Pine palette built for high WCAG AA contrast across light content surfaces and dark navigation chrome.
+A high-contrast Atlantic Cobalt palette built for crisp legibility and clear action hierarchy across light content surfaces and deep navy chrome.
 
 ### Primary
-- **Botanical Pine** (`#176956`): Primary actions, active navigation item, progress bar fills, and brand mark.
-- **Botanical Pine Deep** (`#115243`): Hover state for primary buttons and links.
-- **Botanical Pine Disabled** (`#8ab5aa`): Disabled primary action fill.
-- **Pine Link** (`#145c4b`): Inline text links and action links on light surfaces.
+- **Atlantic Cobalt** (`#1d4ed8`): Primary actions, active navigation item, progress bar fills, focus rings, and brand mark.
+- **Atlantic Cobalt Deep** (`#1e40af`): Hover state for primary buttons and links.
+- **Atlantic Cobalt Disabled** (`#93c5fd`): Disabled primary action fill.
+- **Cobalt Link** (`#1d4ed8`): Inline text links and action links on light surfaces.
 
 ### Secondary
-- **Burnished Amber** (`#9a5b08`): Restrained warning state and secondary insight highlight accents.
-- **Forest Success** (`#157347`): Income values, completed habit states, and positive weekly review highlights.
-- **Crimson Error** (`#b91c1c`): Expense values, destructive actions, and error states (hover `#991b1b`).
+- **Vivid Amber** (`#d97706`): Highlight accents and Weekly Review icon contrast on dark chrome (`#fbbf24`).
+- **Emerald Success** (`#047857`): Income values, completed habit states, and positive weekly review highlights.
+- **Crimson Error** (`#dc2626`): Expense values, destructive actions, and error states (hover `#b91c1c`).
 
 ### Neutral
-- **Mineral Page** (`#f4f6f5`): Main application content background.
-- **Mineral Subtle** (`#e9eeec`): Table headers, empty states, neutral highlight rows, and hover washes.
+- **Ice Page** (`#eef2f7`): Main application content background.
+- **Slate Subtle** (`#e2e8f0`): Table headers, empty states, neutral highlight rows, and hover washes.
 - **Pure Surface** (`#ffffff`): Cards, modals, inputs, and toast surfaces.
-- **Mineral Border** (`#d7dfdc`): Standard hairline dividers and card borders.
-- **Mineral Border Strong** (`#bcc8c3`): Unchecked checkboxes, dashed empty-state borders, and hovered secondary controls.
-- **Evergreen Ink** (`#141d19`): Headings, primary body copy, and data values.
-- **Slate Pine** (`#485650`): Default body prose, labels, and secondary metadata.
-- **Muted Sage** (`#5d6c65`): Tertiary captions, dates, and placeholder-level hints.
-- **Chrome Evergreen** (`#131c18`): Sidebar, mobile navbar, auth backdrop, and dashboard highlight banner.
-- **Chrome Surface** (`#1b2722`): User pill and language switcher background inside dark chrome.
-- **Chrome Text** (`#d7e0dc`): Default text and inactive nav links on dark chrome.
+- **Slate Border** (`#cbd5e1`): Standard hairline dividers and card borders.
+- **Slate Border Strong** (`#94a3b8`): Unchecked checkboxes, dashed empty-state borders, and hovered secondary controls.
+- **Ink Navy** (`#0f172a`): Headings, primary body copy, and data values.
+- **Slate Body** (`#475569`): Default body prose, labels, and secondary metadata.
+- **Slate Muted** (`#64748b`): Tertiary captions, dates, and placeholder-level hints.
+- **Chrome Navy** (`#0c192c`): Sidebar, mobile navbar, auth backdrop, and dashboard highlight banner.
+- **Chrome Surface** (`#15263f`): User pill and language switcher background inside dark chrome.
+- **Chrome Text** (`#cbd5e1`): Default text and inactive nav links on dark chrome.
 
 ### Named Rules
-**The Restrained Pine Rule.** Reserve `#176956` for primary actions, active navigation state, focus rings, and key progress indicators. Never use it as a decorative wash across inactive cards.
-**The No-Purple Rule.** RisenCore rejects generic purple/indigo gradients and violet glow shadows in favor of solid Botanical Pine and Chrome Evergreen surfaces.
+**The Restrained Cobalt Rule.** Reserve `#1d4ed8` for primary actions, active navigation state, focus rings, and key progress indicators. Never use it as a decorative wash across inactive cards.
+**The No-Purple Rule.** RisenCore rejects generic purple/indigo gradients and violet glow shadows in favor of solid Atlantic Cobalt and Chrome Navy surfaces.
 
 ## Typography
 
@@ -163,20 +163,20 @@ A restrained Mineral & Botanical Pine palette built for high WCAG AA contrast ac
 
 ## Layout
 
-Desktop uses a fixed `250px` dark sidebar alongside a scrollable content column centered at `max-width: 1200px` with `32px` padding. At `768px` and below, the sidebar collapses into a fixed top navbar with a full-screen slide-free drawer menu and `16px` horizontal content padding.
+Desktop uses a fixed `250px` dark sidebar alongside a scrollable content column centered at `max-width: 1200px` with `32px` padding. At `768px` and below, the sidebar collapses into a fixed top navbar with a full-screen drawer menu and `16px` horizontal content padding.
 
-The Dashboard uses a 12-column grid (`grid-template-columns: repeat(12, 1fr)`): the dark evergreen Weekly Review banner spans full width (`1 / -1`), while Tasks, Habits, and Balance each span 4 columns on desktop and collapse to full width below `900px`. Feature pages use a `2fr 1fr` asymmetric split (Tasks, Habits, Health) or `1fr 2fr` summary-first split (Finance), collapsing to a single column below `992px`.
+The Dashboard uses a 12-column grid (`grid-template-columns: repeat(12, 1fr)`): the dark navy Weekly Review banner spans full width (`1 / -1`), while Tasks, Habits, and Balance each span 4 columns on desktop and collapse to full width below `900px`. Feature pages use a `2fr 1fr` asymmetric split (Tasks, Habits, Health) or `1fr 2fr` summary-first split (Finance), collapsing to a single column below `992px`.
 
 Spacing follows an 8px base rhythm via `--space-1` (`4px`) through `--space-6` (`32px`).
 
 ## Elevation & Depth
 
-Surfaces rely primarily on hairline borders (`1px solid #d7dfdc`) and subtle tonal stepping (`#f4f6f5` page vs `#ffffff` card vs `#e9eeec` table header) rather than heavy drop shadows.
+Surfaces rely primarily on hairline borders (`1px solid #cbd5e1`) and clear tonal stepping (`#eef2f7` page vs `#ffffff` card vs `#e2e8f0` table header) rather than heavy drop shadows.
 
 ### Shadow Vocabulary
-- **Subtle (`--shadow-sm`):** `0 1px 2px rgba(19, 28, 24, 0.06)` on cards and the mobile navbar.
-- **Overlay (`--shadow-md`):** `0 4px 12px rgba(19, 28, 24, 0.08)` on toast notifications.
-- **Modal (`--shadow-lg`):** `0 12px 28px -6px rgba(19, 28, 24, 0.16), 0 4px 8px -2px rgba(19, 28, 24, 0.08)` on dialogs and the auth card.
+- **Subtle (`--shadow-sm`):** `0 1px 2px rgba(12, 25, 44, 0.06)` on cards and the mobile navbar.
+- **Overlay (`--shadow-md`):** `0 4px 12px rgba(12, 25, 44, 0.09)` on toast notifications.
+- **Modal (`--shadow-lg`):** `0 12px 28px -6px rgba(12, 25, 44, 0.18), 0 4px 8px -2px rgba(12, 25, 44, 0.08)` on dialogs and the auth card.
 
 ## Shapes
 
@@ -187,15 +187,15 @@ Surfaces rely primarily on hairline borders (`1px solid #d7dfdc`) and subtle ton
 
 ## Components
 
-- **Primary Button (`AddButton`, submit buttons):** Confident flat Botanical Pine action control. Fill `#176956`, text `#ffffff`, radius `6px`, padding `0.5rem 1rem` (min-height `40px`). Hover shifts to `#115243`; disabled uses `#8ab5aa` with `not-allowed`.
-- **Secondary / Modal Action Button:** Bordered white surface control. Fill `#ffffff`, border `1px solid #d7dfdc`, text `#141d19`, radius `6px`. Hover shifts background to `#e9eeec` and border to `#bcc8c3`.
-- **Danger Button:** Solid destructive control reserved for account deletion and modal confirmation. Fill `#b91c1c`, text `#ffffff`, hover `#991b1b`.
-- **Card:** Flat hairline container for grouped content. Fill `#ffffff`, border `1px solid #d7dfdc`, radius `10px`, padding `1.5rem`, shadow `--shadow-sm`.
-- **Form Input & Select:** High-clarity single-line field. Fill `#ffffff`, border `1px solid #d7dfdc`, text `#141d19`, radius `6px`, focus border `#176956` with soft ring `rgba(23, 105, 86, 0.1)`.
-- **Navigation Item:** Sidebar link on `#131c18`. Default text `#d7e0dc`, hover fill `#24332c`, active fill `#176956` with white semibold text. Weekly Review uses a restrained pine tint (`rgba(23, 105, 86, 0.16)`) with `#7ad1ba` icon when inactive.
-- **Modal Dialog:** Focus-trapped portal dialog with Escape handling and conditional footer actions. Scrim `rgba(19, 28, 24, 0.56)` (no decorative backdrop blur), surface `#ffffff`, radius `10px`.
-- **Tabs (`ProfilePage`):** Semantic `role="tablist"` horizontal row with `2px` bottom border indicator in `#176956` for the active tab.
-- **Empty & Error States:** Tonal dashed container (`#e9eeec`, `1px dashed #bcc8c3`) for empty views and tinted danger container (`#fde8e8`) for error boundaries, each offering a clear recovery CTA.
+- **Primary Button (`AddButton`, submit buttons):** Confident flat Atlantic Cobalt action control. Fill `#1d4ed8`, text `#ffffff`, radius `6px`, padding `0.5rem 1rem` (min-height `40px`). Hover shifts to `#1e40af`; disabled uses `#93c5fd` with `not-allowed`.
+- **Secondary / Modal Action Button:** Bordered white surface control. Fill `#ffffff`, border `1px solid #cbd5e1`, text `#0f172a`, radius `6px`. Hover shifts background to `#e2e8f0` and border to `#94a3b8`.
+- **Danger Button:** Solid destructive control reserved for account deletion and modal confirmation. Fill `#dc2626`, text `#ffffff`, hover `#b91c1c`.
+- **Card:** Flat hairline container for grouped content. Fill `#ffffff`, border `1px solid #cbd5e1`, radius `10px`, padding `1.5rem`, shadow `--shadow-sm`.
+- **Form Input & Select:** High-clarity single-line field. Fill `#ffffff`, border `1px solid #cbd5e1`, text `#0f172a`, radius `6px`, focus border `#1d4ed8` with soft ring `rgba(29, 78, 216, 0.1)`.
+- **Navigation Item:** Sidebar link on `#0c192c`. Default text `#cbd5e1`, hover fill `#1b3152`, active fill `#1d4ed8` with white semibold text. Weekly Review uses a cobalt tint (`rgba(29, 78, 216, 0.22)`) with `#fbbf24` icon when inactive.
+- **Modal Dialog:** Focus-trapped portal dialog with Escape handling and conditional footer actions. Scrim `rgba(12, 25, 44, 0.56)` (no decorative backdrop blur), surface `#ffffff`, radius `10px`.
+- **Tabs (`ProfilePage`):** Semantic `role="tablist"` horizontal row with `2px` bottom border indicator in `#1d4ed8` for the active tab.
+- **Empty & Error States:** Tonal dashed container (`#e2e8f0`, `1px dashed #94a3b8`) for empty views and tinted danger container (`#fee2e2`) for error boundaries, each offering a clear recovery CTA.
 
 ## Do's and Don'ts
 

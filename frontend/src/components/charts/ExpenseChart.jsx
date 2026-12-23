@@ -4,18 +4,18 @@ import { useTranslation } from "react-i18next";
 // ECharts renders to canvas, so `var(--token)` can't be resolved here -
 // these literal values must be kept in sync with the design tokens in index.css.
 const CHART_PALETTE = [
-  "#176956", // Botanical Pine - matches --color-accent
-  "#2a8a7e", // Teal
-  "#b46d1e", // Ochre
-  "#b94a3c", // Terracotta
-  "#346288", // Slate Blue
-  "#5f8a57", // Sage
-  "#7c4f6b", // Plum
-  "#6b7772", // Mineral Gray
+  "#1d4ed8", // Cobalt Blue - matches --color-accent
+  "#0284c7", // Sky
+  "#047857", // Emerald
+  "#d97706", // Amber
+  "#dc2626", // Red - matches --color-error
+  "#0d9488", // Teal
+  "#ea580c", // Orange
+  "#475569", // Slate
 ];
 
-const CHART_TEXT_PRIMARY = "#141d19"; // matches --color-text-primary
-const CHART_TEXT_SECONDARY = "#485650"; // matches --color-text-secondary
+const CHART_TEXT_PRIMARY = "#0f172a"; // matches --color-text-primary
+const CHART_TEXT_SECONDARY = "#475569"; // matches --color-text-secondary
 
 function ExpenseChart({ data }) {
   const { t } = useTranslation();

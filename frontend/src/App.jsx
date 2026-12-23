@@ -31,13 +31,13 @@ function App() {
           },
           success: {
             iconTheme: {
-              primary: "#157347",
+              primary: "#047857",
               secondary: "#ffffff",
             },
           },
           error: {
             iconTheme: {
-              primary: "#b91c1c",
+              primary: "#dc2626",
               secondary: "#ffffff",
             },
           },
