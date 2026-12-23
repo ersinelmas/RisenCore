@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useAuth } from "../hooks/useAuth";
 import { Link } from "react-router-dom";
-import styles from "./DashboardPage.module.css";
 import Card from "../components/Card";
 import PageLayout from "../components/layout/PageLayout";
 import LoadingIndicator from "../components/common/LoadingIndicator";
@@ -12,6 +11,7 @@ import transactionService from "../services/transactionService";
 import habitService from "../services/habitService";
 import { FiAlertTriangle, FiCheckCircle, FiStar } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
+import styles from "./DashboardPage.module.css";
 
 function DashboardPage() {
   const { user } = useAuth();

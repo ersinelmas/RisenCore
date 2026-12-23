@@ -115,7 +115,7 @@
 
 /* ================ HIGHLIGHT CARD STYLES ================ */
 
-.highlightCard {
+.gridContainer .highlightCard {
   background-color: var(--color-sidebar-bg);
   border-color: var(--color-sidebar-bg);
   color: #ffffff;
@@ -131,7 +131,7 @@
   flex: 1 1 320px;
 }
 
-.highlightCard .cardTitle {
+.gridContainer .highlightCard .cardTitle {
   color: #ffffff;
   margin-bottom: var(--space-1);
 }
