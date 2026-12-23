@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T20:35:00.000Z",
+  "title": "Design System: RisenCore",
+  "extensions": {
+    "colorMeta": {
+      "mineral-page": {
+        "role": "neutral",
+        "displayName": "Mineral Page",
+        "canonical": "#f4f6f5",
+        "tonalRamp": [
+          "#1f2623",
+          "#36413d",
+          "#515f59",
+          "#6f7f78",
+          "#91a19a",
+          "#b7c4be",
+          "#dce3df",
+          "#f4f6f5"
+        ]
+      },
+      "mineral-subtle": {
+        "role": "neutral",
+        "displayName": "Mineral Subtle",
+        "canonical": "#e9eeec",
+        "tonalRamp": [
+          "#1c2421",
+          "#313e39",
+          "#4a5b54",
+          "#687a72",
+          "#8a9c94",
+          "#b0bfb8",
+          "#d5dfda",
+          "#e9eeec"
+        ]
+      },
+      "pure-surface": {
+        "role": "neutral",
+        "displayName": "Pure Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#202322",
+          "#3a3e3c",
+          "#585d5b",
+          "#777d7a",
+          "#999e9c",
+          "#bcbfbd",
+          "#dfe1e0",
+          "#ffffff"
+        ]
+      },
+      "mineral-border": {
+        "role": "neutral",
+        "displayName": "Mineral Border",
+        "canonical": "#d7dfdc",
+        "tonalRamp": [
+          "#1b221f",
+          "#303b36",
+          "#495851",
+          "#65776f",
+          "#879991",
+          "#adbbb5",
+          "#d7dfdc",
+          "#eff3f1"
+        ]
+      },
+      "mineral-border-strong": {
+        "role": "neutral",
+        "displayName": "Mineral Border Strong",
+        "canonical": "#bcc8c3",
+        "tonalRamp": [
+          "#19211d",
+          "#2c3832",
+          "#43534b",
+          "#5d7167",
+          "#7d9288",
+          "#a1b3aa",
+          "#bcc8c3",
+          "#eaefed"
+        ]
+      },
+      "evergreen-ink": {
+        "role": "neutral",
+        "displayName": "Evergreen Ink",
+        "canonical": "#141d19",
+        "tonalRamp": [
+          "#141d19",
+          "#24332c",
+          "#3a4d44",
+          "#556b60",
+          "#768c81",
+          "#9ab0a5",
+          "#c3d3cb",
+          "#e8efeb"
+        ]
+      },
+      "slate-pine": {
+        "role": "neutral",
+        "displayName": "Slate Pine",
+        "canonical": "#485650",
+        "tonalRamp": [
+          "#18201d",
+          "#2b3732",
+          "#485650",
+          "#5f7069",
+          "#80928a",
+          "#a5b5ae",
+          "#cdd7d3",
+          "#edf1ef"
+        ]
+      },
+      "muted-sage": {
+        "role": "neutral",
+        "displayName": "Muted Sage",
+        "canonical": "#5d6c65",
+        "tonalRamp": [
+          "#19211d",
+          "#2d3933",
+          "#44544c",
+          "#5d6c65",
+          "#7d8f86",
+          "#a2b2aa",
+          "#cbd6d0",
+          "#edf1ef"
+        ]
+      },
+      "botanical-pine": {
+        "role": "primary",
+        "displayName": "Botanical Pine",
+        "canonical": "#176956",
+        "tonalRamp": [
+          "#0b2b23",
+          "#114337",
+          "#176956",
+          "#23836d",
+          "#459e89",
+          "#73bba9",
+          "#b2ded3",
+          "#e6f5f1"
+        ]
+      },
+      "botanical-pine-deep": {
+        "role": "primary",
+        "displayName": "Botanical Pine Deep",
+        "canonical": "#115243",
+        "tonalRamp": [
+          "#09241d",
+          "#115243",
+          "#196d59",
+          "#288872",
+          "#4ca490",
+          "#7bbfaf",
+          "#b6e0d6",
+          "#e8f6f2"
+        ]
+      },
+      "botanical-pine-disabled": {
+        "role": "primary",
+        "displayName": "Botanical Pine Disabled",
+        "canonical": "#8ab5aa",
+        "tonalRamp": [
+          "#1c2d29",
+          "#2e4841",
+          "#44675e",
+          "#60897f",
+          "#8ab5aa",
+          "#aacac2",
+          "#cddfd9",
+          "#eef5f3"
+        ]
+      },
+      "pine-link": {
+        "role": "primary",
+        "displayName": "Pine Link",
+        "canonical": "#145c4b",
+        "tonalRamp": [
+          "#0a2820",
+          "#145c4b",
+          "#1c7560",
+          "#2d8f77",
+          "#50ab95",
+          "#7ec4b2",
+          "#b8e2d7",
+          "#e8f6f2"
+        ]
+      },
+      "burnished-amber": {
+        "role": "secondary",
+        "displayName": "Burnished Amber",
+        "canonical": "#9a5b08",
+        "tonalRamp": [
+          "#331d03",
+          "#5c3504",
+          "#9a5b08",
+          "#bc7311",
+          "#d79134",
+          "#e6b46d",
+          "#f4d9b1",
+          "#fef3dc"
+        ]
+      },
+      "forest-success": {
+        "role": "secondary",
+        "displayName": "Forest Success",
+        "canonical": "#157347",
+        "tonalRamp": [
+          "#092b1a",
+          "#0f4b2e",
+          "#157347",
+          "#238e5b",
+          "#45aa79",
+          "#77c59d",
+          "#b5e2ca",
+          "#e3f4ea"
+        ]
+      },
+      "crimson-error": {
+        "role": "secondary",
+        "displayName": "Crimson Error",
+        "canonical": "#b91c1c",
+        "tonalRamp": [
+          "#3a0909",
+          "#691010",
+          "#991b1b",
+          "#b91c1c",
+          "#d64545",
+          "#e77b7b",
+          "#f4b9b9",
+          "#fde8e8"
+        ]
+      },
+      "crimson-error-deep": {
+        "role": "secondary",
+        "displayName": "Crimson Error Deep",
+        "canonical": "#991b1b",
+        "tonalRamp": [
+          "#350808",
+          "#610e0e",
+          "#991b1b",
+          "#b82d2d",
+          "#d45353",
+          "#e68585",
+          "#f4bebe",
+          "#fdeaea"
+        ]
+      },
+      "chrome-evergreen": {
+        "role": "neutral",
+        "displayName": "Chrome Evergreen",
+        "canonical": "#131c18",
+        "tonalRamp": [
+          "#131c18",
+          "#1f2e27",
+          "#32463c",
+          "#4b6357",
+          "#6b8478",
+          "#91a79d",
+          "#bdd0c7",
+          "#e6eeea"
+        ]
+      },
+      "chrome-surface": {
+        "role": "neutral",
+        "displayName": "Chrome Surface",
+        "canonical": "#1b2722",
+        "tonalRamp": [
+          "#151f1b",
+          "#1b2722",
+          "#2f423a",
+          "#496056",
+          "#6a8277",
+          "#90a69c",
+          "#bdd0c7",
+          "#e7efeb"
+        ]
+      },
+      "chrome-text": {
+        "role": "neutral",
+        "displayName": "Chrome Text",
+        "canonical": "#d7e0dc",
+        "tonalRamp": [
+          "#1d2421",
+          "#333f3a",
+          "#4c5c55",
+          "#697a72",
+          "#8b9d95",
+          "#b1c1ba",
+          "#d7e0dc",
+          "#f0f4f2"
+        ]
+      },
+      "chrome-hover": {
+        "role": "neutral",
+        "displayName": "Chrome Hover",
+        "canonical": "#24332c",
+        "tonalRamp": [
+          "#16201b",
+          "#24332c",
+          "#354940",
+          "#4f675c",
+          "#70887d",
+          "#95aba1",
+          "#c1d2ca",
+          "#e8efec"
+        ]
+      },
+      "chrome-hover-strong": {
+        "role": "neutral",
+        "displayName": "Chrome Hover Strong",
+        "canonical": "#2e4038",
+        "tonalRamp": [
+          "#18221e",
+          "#2e4038",
+          "#3f564c",
+          "#587266",
+          "#799387",
+          "#9db4a9",
+          "#c6d7cf",
+          "#eaf1ee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "Primary h1 heading rendered by PageLayout."
+      },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "Card and section h2 headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "General readable prose constrained to 65-75ch."
+      },
+      "ui-sm": {
+        "displayName": "UI Small",
+        "purpose": "Navigation links, form controls, buttons, and table cells."
+      },
+      "label-xs": {
+        "displayName": "Label XS",
+        "purpose": "Table headers, badges, metric types, and date captions (12px floor)."
+      },
+      "metric-mono": {
+        "displayName": "Metric Mono",
+        "purpose": "Tabular financial amounts, weekly scores, and health metrics."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sm",
+        "value": "0 1px 2px rgba(19, 28, 24, 0.06)",
+        "purpose": "Cards and mobile navbar."
+      },
+      {
+        "name": "md",
+        "value": "0 4px 12px rgba(19, 28, 24, 0.08)",
+        "purpose": "Toast notifications."
+      },
+      {
+        "name": "lg",
+        "value": "0 12px 28px -6px rgba(19, 28, 24, 0.16), 0 4px 8px -2px rgba(19, 28, 24, 0.08)",
+        "purpose": "Modals and authentication card."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Decelerated state transitions."
+      },
+      {
+        "name": "transition-fast",
+        "value": "160ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Hover, focus, modal entrance, and interactive feedback."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "768px"
+      },
+      {
+        "name": "dashboard-stack",
+        "value": "900px"
+      },
+      {
+        "name": "split-stack",
+        "value": "992px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Confident flat Botanical Pine action control.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Add Task</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; min-height: 40px; border: none; border-radius: 6px; background: var(--color-accent, #176956); color: #ffffff; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { background: var(--color-accent-hover, #115243); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-accent, #176956); outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Solid destructive control reserved for account deletion and modal confirmation.",
+      "html": "<button class=\"ds-btn-danger\" type=\"button\">Delete Account</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; padding: 0.75rem 1.5rem; border: none; border-radius: 6px; background: var(--color-error, #b91c1c); color: #ffffff; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-danger:hover { background: var(--color-danger-hover, #991b1b); } .ds-btn-danger:focus-visible { outline: 2px solid var(--color-error, #b91c1c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat hairline container for grouped Operate-mode content.",
+      "html": "<div class=\"ds-card\"><h2 class=\"ds-card-title\">Current Balance</h2><div class=\"ds-card-value\">$4,280.50</div></div>",
+      "css": ".ds-card { background: var(--color-bg-card, #ffffff); border: 1px solid var(--color-border, #d7dfdc); border-radius: 10px; padding: 1.5rem; box-shadow: 0 1px 2px rgba(19, 28, 24, 0.06); font-family: 'IBM Plex Sans', sans-serif; } .ds-card-title { margin: 0 0 0.75rem; font-size: 1.125rem; font-weight: 600; color: var(--color-text-primary, #141d19); } .ds-card-value { font-family: 'IBM Plex Mono', monospace; font-size: 1.75rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-text-primary, #141d19); }"
+    },
+    {
+      "name": "Form Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "High-clarity single-line field with soft pine focus ring.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Task description\" />",
+      "css": ".ds-input { width: 100%; padding: 0.75rem; border: 1px solid var(--color-border, #d7dfdc); border-radius: 6px; background: var(--color-bg-card, #ffffff); color: var(--color-text-primary, #141d19); font-family: 'IBM Plex Sans', sans-serif; font-size: 0.875rem; caret-color: var(--color-accent, #176956); } .ds-input:focus { outline: none; border-color: var(--color-accent, #176956); box-shadow: 0 0 0 3px rgba(23, 105, 86, 0.1); }"
+    },
+    {
+      "name": "Active Navigation Item",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Active sidebar link rendered on dark evergreen chrome.",
+      "html": "<div class=\"ds-nav-wrap\"><a class=\"ds-nav-active\" href=\"#\">Dashboard</a></div>",
+      "css": ".ds-nav-wrap { background: #131c18; padding: 0.75rem; border-radius: 10px; } .ds-nav-active { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: 6px; background: #176956; color: #ffffff; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.875rem; font-weight: 600; text-decoration: none; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Calm Field Instrument",
+    "overview": "RisenCore is designed as a disciplined Operate-mode productivity workspace. Instead of decorative gradients, oversized marketing flourishes, or loud chromatic cards, the interface prioritizes immediate scanability, crisp structural hierarchy, and low cognitive friction for daily tracking across tasks, habits, finance, wellness, and local weekly insights.\n\nLight content surfaces sit on a cool mineral neutral canvas framed by a dark evergreen navigation rail. Color is rationed to meaning: Botanical Pine identifies primary actions and active navigation state, while semantic green, red, and amber communicate real status transitions. Numerical values use monospaced tabular figures so balances, scores, and counts align effortlessly.",
+    "keyCharacteristics": [
+      "Cool mineral ground (#f4f6f5) paired with crisp white cards (#ffffff) and dark evergreen chrome (#131c18).",
+      "Single UI sans family (IBM Plex Sans) with full Turkish latin-ext glyph support, paired with IBM Plex Mono strictly for financial amounts, scores, and metrics.",
+      "Flat, hairline-bordered cards with zero nested card boxes and zero decorative radial halos or purple/indigo gradients.",
+      "Fixed rem type scale with a strict 12px (0.75rem) floor across all functional UI labels and badges.",
+      "Fast 160ms exponential ease-out state transitions with full prefers-reduced-motion: reduce compliance."
+    ],
+    "rules": [
+      {
+        "name": "The Restrained Pine Rule",
+        "body": "Reserve #176956 for primary actions, active navigation state, focus rings, and key progress indicators. Never use it as a decorative wash across inactive cards.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Purple Rule",
+        "body": "RisenCore rejects generic purple/indigo gradients and violet glow shadows in favor of solid Botanical Pine and Chrome Evergreen surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Data Rule",
+        "body": "Every currency amount, score, and numeric stat uses IBM Plex Mono with font-variant-numeric: tabular-nums so numbers never jitter when updated.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do use CSS custom properties from frontend/src/index.css instead of raw hex literals (except inside ECharts canvas configs, where literals must stay synced).",
+      "Do use IBM Plex Mono with font-variant-numeric: tabular-nums for currency, scores, and counts.",
+      "Do flatten lists inside cards using border-bottom: 1px solid var(--color-border) dividers rather than nesting cards inside cards.",
+      "Do localize all visible strings, dates (i18n.language), and aria-label attributes in both EN and TR.",
+      "Do preserve keyboard :focus-visible outlines and prefers-reduced-motion: reduce overrides on every interactive element."
+    ],
+    "donts": [
+      "Don't introduce purple, indigo, or violet gradients, glowing shadows, or radial-gradient backdrop halos.",
+      "Don't nest <Card> components inside another <Card> or give list rows boxed borders inside a bordered card.",
+      "Don't drop functional UI text, badges, or table headers below 0.75rem (12px).",
+      "Don't pass CSS var(...) strings into ECharts canvas textStyle options.",
+      "Don't add clamp() fluid sizing to Operate-mode page headings or UI controls."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "9c13b991684cdea587066b4d11c06d9c0a9fb1e9bdbd83012960eb7331472d0c"
+  }
+}
